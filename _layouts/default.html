@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="preload" href="/assets/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/epyl.css?v={{ site.time | date: '%s' }}">
+<link rel="icon" href="/assets/img/logo/epyl-icono-negro.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16213D">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="marca" href="/" aria-label="EPYL, inicio">
+      <img src="/assets/img/logo/epyl-icono-negro.svg" alt="" class="marca__icono">
+      <span class="marca__texto"><img src="/assets/img/logo/epyl-palabra-negro.svg" alt="EPYL"><small>Equipando Pastores y Líderes</small></span>
+    </a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav">
+      <a href="/#programa">El programa</a>
+      <a href="/#agenda">Agenda</a>
+      <a href="/#historias">Historias</a>
+      <a href="/#cursos">Cursos grabados</a>
+      <a class="nav__apoyar" href="/#apoyar">Apoyar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+{{ content }}
+</main>
+
+<footer class="pie">
+  <div class="wrap pie__in">
+    <div class="pie__marca">
+      <img src="/assets/img/logo/epyl-icono-blanco.svg" alt="">
+      <p>EPYL es el ministerio de capacitación de pastores de la <a href="{{ site.ved_url }}">Iglesia Bautista VED</a>, en Cusco, dirigido por el pastor Cristobal Churata.</p>
+    </div>
+    <div class="pie__col">
+      <h2>Escríbenos</h2>
+      <a href="mailto:{{ site.contacto }}">{{ site.contacto }}</a>
+      <a href="{{ site.youtube }}" rel="noopener" target="_blank">YouTube · Ministerio EPYL</a>
+      <a href="{{ site.facebook }}" rel="noopener" target="_blank">Facebook · Ministerio EPYL</a>
+    </div>
+    <div class="pie__col">
+      <h2>Sitio hermano</h2>
+      <a href="{{ site.ved_url }}">Iglesia Bautista VED</a>
+      <a href="{{ site.ved_url }}/updates/">Cartas desde el campo</a>
+      <a href="{{ site.ved_url }}/archivo/">Archivo desde 2011</a>
+    </div>
+  </div>
+  <div class="wrap pie__fin">
+    <span>© {{ site.time | date: "%Y" }} Cristobal Churata · Ministerio EPYL, Cusco, Perú</span>
+    <span>Sirviendo al Maestro en los Andes</span>
+  </div>
+</footer>
+
+<script src="/assets/js/epyl.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

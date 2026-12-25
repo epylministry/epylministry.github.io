@@ -1,0 +1,192 @@
+---
+layout: default
+title: Equipando Pastores y Líderes
+---
+{% assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
+
+<section class="portada">
+  <div class="wrap portada__in">
+    <div class="portada__texto">
+      <h1>Equipando pastores y líderes en los Andes del Perú</h1>
+      <p class="portada__lead">Desde 2010, EPYL capacita a pastores y líderes que sirven en el campo quechua y aymara de Cusco, Apurímac y Puno. La mayoría tiene poca escolaridad, pero un hambre profunda por la Palabra de Dios.</p>
+      <div class="botones">
+        <a class="boton boton--lleno" href="#agenda">Ver la agenda {{ site.data.agenda.first.start | date: "%Y" }}</a>
+        <a class="boton" href="#apoyar">Apoyar a un pastor</a>
+      </div>
+      <p class="portada__cita">«Que seáis llenos del conocimiento de su voluntad en toda sabiduría e inteligencia espiritual.» <cite>Colosenses 1:9</cite></p>
+    </div>
+    <figure class="portada__foto">
+      <img src="/assets/img/fotos/pastor-desaguadero.jpg" alt="Un pastor estudia su Biblia durante la capacitación en Desaguadero" width="900" height="1200">
+      <figcaption>Capacitación en Desaguadero, Puno, noviembre de 2026</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="proximo" id="proximo" aria-label="Próximo programa">
+  <div class="wrap">
+    {% for a in site.data.agenda %}{% assign m = a.start | date: "%-m" | minus: 1 %}
+    <a class="proximo__item" href="#agenda" data-fin="{{ a.end | date: '%Y-%m-%d' }}"{% unless forloop.first %} hidden{% endunless %}>
+      <span class="proximo__rotulo">Próximo programa</span>
+      <span class="proximo__fecha"><b>{{ a.start | date: "%-d" }}</b>{{ meses[m] }}</span>
+      <span class="proximo__que"><b>{% if a.course_es %}{{ a.course_es }}{% elsif a.course %}{{ a.course }}{% else %}{% case a.kind %}{% when "vbs" %}Escuela Bíblica de Vacaciones{% when "trip" %}Visita a iglesias{% else %}Capacitación EPYL{% endcase %}{% endif %}</b>{{ a.place_es | default: a.place }}</span>
+    </a>{% endfor %}
+  </div>
+</section>
+
+<section class="programa" id="programa">
+  <div class="wrap">
+    <div class="titulo">
+      <h2>Una semana de estudio, en su propia tierra</h2>
+      <p>EPYL no es un instituto. Es un ministerio práctico que entrena y equipa a los pastores dentro de la iglesia, para que la iglesia local crezca espiritualmente.</p>
+    </div>
+    <dl class="datos">
+      <div><dt>Una semana</dt><dd>dura cada módulo, en la iglesia de la zona.</dd></div>
+      <div><dt>Tres veces al año</dt><dd>vuelve el equipo a cada sede con un curso nuevo.</dd></div>
+      <div><dt>Diez cursos</dt><dd>forman el programa completo, en unos tres años y medio.</dd></div>
+    </dl>
+
+    <div class="plan">
+      <div class="plan__lista">
+        <h3>Los diez cursos del programa</h3>
+        <ol class="cursos">{% for c in site.data.cursos %}
+          <li>{{ c }}</li>{% endfor %}
+        </ol>
+      </div>
+      <figure class="plan__foto">
+        <img src="/assets/img/fotos/apuntes-desaguadero.jpg" alt="Apuntes a mano de un alumno sobre la armadura de Dios, Efesios 6" loading="lazy">
+        <figcaption>Apuntes de un alumno: «Vestíos de toda la armadura de Dios», Efesios 6:11</figcaption>
+      </figure>
+    </div>
+
+    <blockquote class="nota">
+      <p>EPYL capacita y envía maestros al campo: no académicos, sino hombres fieles que conocen los principios sencillos de la Palabra de Dios y los transmiten a otros.</p>
+    </blockquote>
+  </div>
+</section>
+
+<section class="agenda" id="agenda">
+  <div class="wrap">
+    <div class="titulo">
+      <h2>Agenda {{ site.data.agenda.first.start | date: "%Y" }}</h2>
+      <p>Dónde estaremos sirviendo este año. Si quieres orar, venir o ayudar, escríbenos.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar la agenda">
+      <button type="button" aria-pressed="true" data-tipo="todo">Todo</button>
+      <button type="button" aria-pressed="false" data-tipo="training">Capacitaciones</button>
+      <button type="button" aria-pressed="false" data-tipo="vbs">Escuelas Bíblicas</button>
+      <button type="button" aria-pressed="false" data-tipo="trip">Visitas</button>
+      <button type="button" aria-pressed="false" data-tipo="congress">Congreso</button>
+    </div>
+    <ol class="fechas">
+      {% for a in site.data.agenda %}{% assign m = a.start | date: "%-m" | minus: 1 %}{% assign m2 = a.end | date: "%-m" | minus: 1 %}
+      <li class="fecha fecha--{{ a.kind }}" data-tipo="{{ a.kind }}" data-fin="{{ a.end | date: '%Y-%m-%d' }}">
+        <span class="fecha__dia"><small>{{ meses[m] }}</small><b>{{ a.start | date: "%-d" }}</b></span>
+        <span class="fecha__info">
+          <b>{% if a.course_es %}{{ a.course_es }}{% elsif a.course %}{{ a.course }}{% else %}{% case a.kind %}{% when "vbs" %}Escuela Bíblica de Vacaciones{% when "trip" %}Visita a iglesias{% else %}Capacitación EPYL{% endcase %}{% endif %}</b>
+          <span>{{ a.place_es | default: a.place }}</span>
+          <span class="fecha__extra">{{ a.start | date: "%-d" }}{% if m != m2 %} {{ meses[m] }}{% endif %} al {{ a.end | date: "%-d" }} {{ meses[m2] }}{% if a.teacher %} · Enseña {{ a.teacher }}{% endif %}</span>
+        </span>
+        <span class="fecha__tipo">{% case a.kind %}{% when "vbs" %}Escuela Bíblica{% when "trip" %}Visitas{% when "congress" %}Congreso{% else %}Capacitación{% endcase %}</span>
+      </li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sedes" id="sedes">
+  <div class="wrap">
+    <div class="titulo">
+      <h2>Las sedes</h2>
+      <p>Los módulos se dictan donde viven los pastores, en iglesias de la sierra y del altiplano.</p>
+    </div>
+    <div class="sedes__grandes">
+      <article class="sede">
+        <img src="/assets/img/fotos/hermana-desaguadero.jpg" alt="Una hermana con su Biblia en la capacitación de Desaguadero" loading="lazy">
+        <div>
+          <h3>Desaguadero, Puno</h3>
+          <p>Uno de los campos más difíciles: aquí los pastores trabajan sin descanso para subsistir, lo que deja poco espacio para el estudio. Aquí se graduó la primera promoción de EPYL, en 2014.</p>
+        </div>
+      </article>
+      <article class="sede">
+        <img src="/assets/img/fotos/grupo-curahuasi.jpg" alt="Pastores y líderes en la capacitación de Curahuasi" loading="lazy">
+        <div>
+          <h3>Curahuasi, Apurímac</h3>
+          <p>Cinco días de estudio con el pastor Rolando y un grupo de líderes, aprendiendo a preparar un bosquejo bíblico y a usar bien la Palabra.</p>
+        </div>
+      </article>
+    </div>
+    <div class="sedes__otras">
+      <div><h3>Calca, Valle Sagrado</h3><p>Visitas de capacitación a pastores y líderes que sirven en comunidades de todo el Valle Sagrado de los Incas.</p></div>
+      <div><h3>Ccatcca, Quispicanchi</h3><p>Una provincia rural al este de Cusco, hogar de varios de los pastores y líderes a quienes EPYL acompaña.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="historias" id="historias">
+  <div class="wrap">
+    <div class="hito">
+      <img src="/assets/img/fotos/graduacion-2014.jpg" alt="Los primeros graduados de EPYL, Desaguadero 2014" loading="lazy">
+      <div>
+        <p class="hito__cuando">Agosto de 2014, Desaguadero</p>
+        <h2>La primera graduación</h2>
+        <p>Ocho hermanos y hermanas terminaron el programa de tres años del Centro de Capacitación Bíblica para Pastores, dictado por EPYL desde 2012.</p>
+        <p class="hito__nombres">Emiliana Mendoza Alarcón, Angélica Mendoza Mendoza, Wendy Alicia Cahuaya Pascaya, Dulio Dante Millares Mendoza, Andrés Quiñones Jihuaña, Luis Fermín Condori Carita, Gil José Laura Ururi y Julio César Laramani Limachi.</p>
+      </div>
+    </div>
+
+    <div class="personas">
+      <article class="persona">
+        <img src="/assets/img/fotos/gil-jose-laura-ururi.jpg" alt="El pastor Gil José Laura Ururi" loading="lazy">
+        <div>
+          <h3>Gil José Laura Ururi</h3>
+          <p>Llegó a Cristo a los 49 años, después de un accidente que lo dejó inconsciente tres días. Con solo quinto de primaria, siguió todos los módulos de EPYL en Desaguadero, se graduó en 2014 y dijo «Heme aquí, envíame a mí» a una iglesia que no tenía pastor.</p>
+          <ol class="linea">
+            <li><b>2012</b><a href="{{ site.ved_url }}/updates/informe-del-primer-curso-en-desaguadero-puno/">Empieza la capacitación en Desaguadero</a></li>
+            <li><b>2014</b><a href="{{ site.ved_url }}/updates/equipar-y-fortalecer-la-primera-graduacion/">Se gradúa con la primera promoción</a></li>
+            <li><b>2016</b><a href="{{ site.ved_url }}/updates/gil-jose-laura-ururi/">Sirviendo a la iglesia en Totoroma</a></li>
+            <li><b>2017</b><a href="{{ site.ved_url }}/updates/testimonio-del-pastor-jose-laura-ururi/">Su testimonio, en sus propias palabras</a></li>
+          </ol>
+        </div>
+      </article>
+      <article class="persona">
+        <img src="/assets/img/fotos/silvestre-florez.jpg" alt="El pastor Silvestre Flórez" loading="lazy">
+        <div>
+          <h3>Silvestre Flórez, el amauta</h3>
+          <p>Con más de ochenta años, toma dos carros desde Mollepata para llegar a cada módulo en Curahuasi. Los pastores lo llaman el amauta por su quechua profundo. Con otros dos ancianos comenzó la iglesia en Mollepata; hoy ora por un joven que la continúe.</p>
+          <ol class="linea">
+            <li><b>2025</b><a href="{{ site.ved_url }}/updates/ensenanos-a-contar-nuestros-dias/">Los pastores de Curahuasi</a></li>
+            <li><b>2026</b><a href="{{ site.ved_url }}/updates/a-seguir-sembrando/">«Papá, gracias por traernos los cursos»</a></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+
+    <blockquote class="testimonio">
+      <p>«Todavía puedo nombrar a cada uno de ellos: prueba de que Dios obra por medio de hombres sencillos. Pasamos cinco días hermosos estudiando juntos. No es fácil enseñar a personas con tan poca formación teológica, pero son ellos los que el Señor provee para alcanzar a otros.»</p>
+      <cite>Cristobal Churata, sobre la capacitación en Curahuasi</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="cursos-yt" id="cursos">
+  <div class="wrap">
+    <div class="titulo titulo--claro">
+      <h2>Mira los cursos</h2>
+      <p>Cada curso de EPYL se graba y se comparte en el canal de YouTube, gratis para pastores y líderes en cualquier lugar.</p>
+    </div>
+    <ul class="listas">{% for l in site.data.listas %}
+      <li><button type="button" class="lista" data-lista="{{ l }}"><span class="lista__play" aria-hidden="true"></span>Lista de clases {{ forloop.index }}</button></li>{% endfor %}
+    </ul>
+    <a class="boton boton--claro" href="{{ site.youtube }}" target="_blank" rel="noopener">Abrir el canal de YouTube</a>
+  </div>
+</section>
+
+<section class="apoyar" id="apoyar" style="background-image:url(/assets/img/fotos/altiplano-titicaca.jpg)">
+  <div class="wrap apoyar__in">
+    <h2>Ora, ven o apoya a un pastor</h2>
+    <p>Tus oraciones y tus ofrendas ayudan a llevar cada módulo a las iglesias del campo.</p>
+    <div class="botones">
+      <a class="boton boton--lleno" href="{{ site.ved_url }}/give/">Ofrendar</a>
+      <a class="boton boton--claro" href="mailto:{{ site.contacto }}?subject=Quiero%20servir%20con%20EPYL">Quiero servir</a>
+    </div>
+  </div>
+</section>

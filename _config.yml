@@ -1,65 +1,12 @@
-# Site
-title: EPYL
-description: La página web del Ministerio EPYL es la mejor manera de conectarse con nuestra misión de capacitar a pastores y líderes de zonas rurales en Perú. Encuentra información detallada sobre cursos, programas, recursos y noticias actuales, y participa en nuestra labor mediante donaciones, oraciones y ofreciendo tu tiempo como voluntario. 
+title: EPYL · Equipando Pastores y Líderes
+description: "EPYL capacita a pastores y líderes quechuas y aymaras en Cusco, Apurímac y Puno desde 2010, con módulos bíblicos de una semana en sus propias iglesias."
+lang: es_PE
 url: https://epylministry.github.io
-logo: halve.png                                       # Site logo
-locale: es_PE
-
-# Left Block Images
-background:
-  homepage: images/home.png                           # this image will be shown on homepage's left block
-  post-list: images/unsplash-image-10.jpg             # this image will be shown on post list page
-  default-post: images/unsplash-gallery-image-3.jpg   # this image will be shown when post's front matter doesn't specify any image
-
-# Jekyll
-permalink:          /:title/
-markdown:           kramdown
-highlighter:        rouge
-kramdown:
-  auto_ids:         true
-  footnote_nr:      1
-  entity_output:    as_char
-  toc_levels:       1..6
-  enable_coderay:   false
-sass:
-  sass_dir:         assets/_sass
-  style:            compressed
-
-# Google Analytics
-#google-analytics: UA-XXXXX-Y
-
-# Social Links
-#email:             email
-#google.plus:        username
-#twitter:            username
-facebook:           ministrerioepyl
-#github:             username
-#stackoverflow:     123456/username   from a "http://stackoverflow.com/users/123456/username" link
-#linkedin:          username
-#xing:              username
-instagram:          epyl_venid
-#lastfm:            username
-#tumblr:            username
-#pinterest:         username
-#foursquare:        username
-#steam:              username
-#dribbble:          username
-#youtube:           username
-#soundcloud:        username
-#weibo:             username
-#flickr:            username
-#codepen:           username
-#keybase:           username
-#xmpp:              username@server.com
-#hackernews:        username
-#behance:           username
-
-# Gems
-gems:
-  - jekyll-feed
-  - jekyll-sitemap
-  - jekyll-gist
-
-# Exclude list
-include: [_pages]
-exclude: [README.md, Gemfile, Gemfile.lock, _site, src, vendor, CNAME, LICENSE, Rakefile, .sass-cache, .DS_Store]
+image: /assets/img/fotos/grupo-desaguadero.jpg
+author: Cristobal Churata
+contacto: iglesiabautistaved@gmail.com
+ved_url: https://ved-ministry.github.io
+youtube: https://youtube.com/@ministerioepyl
+facebook: https://www.facebook.com/ministerioepyl
+plugins: [jekyll-seo-tag, jekyll-sitemap]
+exclude: [README.md, Gemfile, Gemfile.lock]
