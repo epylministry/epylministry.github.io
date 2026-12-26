@@ -2,114 +2,112 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {% include head-seo.html %}
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/assets/css/tokens.css?v={{ site.time | date: "%s" }}">
 <link rel="stylesheet" href="/assets/css/layout.css?v={{ site.time | date: "%s" }}">
 <link rel="stylesheet" href="/assets/css/epyl.css?v={{ site.time | date: "%s" }}">
-
+{% if page.url == "/" %}<link rel="stylesheet" href="/assets/css/inicio.css?v={{ site.time | date: "%s" }}">
+{% endif %}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/icon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#f2f2ee">
 <link rel="icon" type="image/svg+xml" href="/assets/img/epyl/epyl-icono-negro.svg">
 <script>try{var l=localStorage.ved_lang||navigator.language.slice(0,2);if(/^(es|de|fr)$/.test(l))document.documentElement.className="i18n-pending"}catch(e){}</script>
 </head>
 <body>
 
 
-<nav class="nav" id="siteNav">
-  <a href="/" class="nav__brand">
-    <img src="/assets/img/epyl/epyl-icono-negro.svg" alt="">
-    <span class="nav__name"><img src="/assets/img/epyl/epyl-palabra-negro.svg" alt="EPYL"><small>Equipando Pastores y Líderes</small></span>
-  </a>
-  <div class="nav__lang" role="group" aria-label="Language">
-    <button data-lang="en" aria-current="true">EN</button>
-    <button data-lang="es">ES</button>
-    <button data-lang="fr">FR</button>
-    <button data-lang="de">DE</button>
-  </div>
-  <div class="nav__links">
-    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %} data-i18n="nav.home">Home</a>
-    <a href="/story/"{% if page.url == "/story/" %} aria-current="page"{% endif %} data-i18n="tab.story">Story</a>
-    <a href="https://ved-ministry.github.io/church/" data-i18n="tab.church">Church</a>
-    <a href="/epyl/"{% if page.url == "/epyl/" %} aria-current="page"{% endif %} data-i18n="nav.epyl">EPYL</a>
-    <a href="/updates/"{% if page.url contains "/updates/" %} aria-current="page"{% endif %} data-i18n="nav.blog">Updates</a>
-    <a href="/give/"{% if page.url == "/give/" %} aria-current="page"{% endif %} data-i18n="nav.support">Give</a>
-  </div>
-</nav>
-
+{% assign inicio = false %}{% if page.url == "/" %}{% assign inicio = true %}{% endif %}
+<header class="nav" id="siteNav"><div class="wrap">
+  <a href="/" class="nav__brand" aria-label="EPYL"><img src="/assets/img/epyl/epyl-icono-negro.svg" alt="" width="40" height="36"><img src="/assets/img/epyl/epyl-palabra-negro.svg" alt="" width="66" height="21"></a>
+  <nav class="nav__links" aria-label="EPYL">
+    <a href="{% if inicio %}#historia{% else %}/story/{% endif %}"{% if page.url == "/story/" %} aria-current="page"{% endif %} data-i18n="tab.story">Story</a>
+    <a href="/epyl/"{% if page.url == "/epyl/" %} aria-current="page"{% endif %} data-i18n="nav.program">Program</a>
+    <a href="/#cursos" data-i18n="nav.courses">Courses</a>
+    <a href="{% if inicio %}#agenda{% else %}/agenda/{% endif %}"{% if page.url == "/agenda/" %} aria-current="page"{% endif %} data-i18n="nav.agenda">Calendar</a>
+    <a href="/#mapa" data-i18n="nav.map">Map</a>
+    <a href="{% if inicio %}#cartas{% else %}/updates/{% endif %}"{% if page.url contains "/updates/" or page.url == "/archivo/" %} aria-current="page"{% endif %} data-i18n="nav.letters">Letters</a>
+    <a href="{% if inicio %}#apoyar{% else %}/give/{% endif %}"{% if page.url == "/give/" %} aria-current="page"{% endif %} data-i18n="nav.support">Give</a>
+  </nav>
+  <a class="nav__ved" href="{{ site.ved_url }}/" data-i18n="nav.church">VED Church</a>
+  <a class="nav__jov" href="/jovenes/">for Youngs</a>
+  <select class="nav__lang" id="idioma" aria-label="Language" autocomplete="off">
+    <option value="en" selected>EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option>
+  </select>
+</div></header>
 
 <div class="notice" id="privacyNotice" hidden>
   <p><span data-i18n="notice.text">This site uses no advertising or tracking cookies.</span> <a href="/privacidad/" data-i18n="notice.more">Privacy</a></p>
-  <button type="button" class="btn" data-i18n="notice.ok">Got it</button>
-</div>
-{% assign sin_iglesia = site.posts | where_exp: "p", "p.kind != 'Church'" %}<div class="pill" id="newsPill">{% for p in sin_iglesia limit: 3 %}
-  <a href="{{ p.url }}"{% if forloop.first %} class="is-on"{% endif %}><b data-i18n="pill.new">New</b>{% include tx.html o=p f="title" %}</a>{% endfor %}
-  {% assign arch = site.posts | where: "kind", "Archive" %}{% assign k = site.time | date: "%j" | modulo: arch.size %}{% assign a = arch[k] %}
-  <a href="{{ a.url }}" class="pill__arch"><b data-i18n="pill.archive">{{ a.date | date: "%Y" }}</b>{% include tx.html o=a f="title" %}</a>
+  <button type="button" class="btn solid" data-i18n="notice.ok">Got it</button>
 </div>
 
+<main>
 {% if page.hero %}
 <header class="page-hero" style="background-image:url(/{{ page.hero }})">
-  <div class="wrap">
-    <span class="hero__eyebrow"{% if page.eyebrow_key %} data-i18n="{{ page.eyebrow_key }}"{% endif %}>{{ page.eyebrow }}</span>
-    <h1{% if page.title_key %} data-i18n="{{ page.title_key }}"{% endif %}>{{ page.title }}</h1>
-  </div>
+  <h1{% if page.title_key %} data-i18n="{{ page.title_key }}"{% endif %}>{{ page.title }}</h1>
 </header>
 {% endif %}
 
 {{ content }}
 
 {% unless page.no_subscribe %}{% include subscribe.html %}{% endunless %}
+</main>
 
 <footer class="site-footer" id="siteFooter">
   <div class="wrap">
-    <p class="footer-slogan" data-i18n-html="footer.slogan">Serving the <span class="shake">Master</span> in Cusco, Peru.</p>
-
     <div class="footer-grid">
-      <div class="footer-col">
-        <span class="label">EPYL</span>
+      <div>
+        <p class="footer-slogan" data-i18n-html="footer.slogan">Serving the Master in Cusco, Peru.</p>
         <p data-i18n="footer.about">Iglesia Bautista VED and the EPYL ministry, led by Cristobal Churata and family — planting churches and training pastors in the Cusco region of Peru.</p>
       </div>
-      <div class="footer-col">
-        <span class="label" data-i18n="footer.explore">Explore</span>
+      <nav aria-label="EPYL">
         <a href="/story/" data-i18n="nav.story">Our Story</a>
-        <a href="https://ved-ministry.github.io/church/" data-i18n="nav.church">VED Church</a>
-        <a href="/epyl/" data-i18n="nav.epyl">EPYL</a>
+        <a href="/epyl/" data-i18n="footer.program">The EPYL program</a>
+        <a href="/#cursos" data-i18n="footer.courses">Courses on video</a>
+        <a href="/agenda/" data-i18n="nav.agenda">Calendar</a>
         <a href="/updates/" data-i18n="nav.blog">Updates</a>
+        <a href="/archivo/" data-i18n="footer.archive">Archive since 2010</a>
+        <a href="/give/" data-i18n="nav.support">Give</a>
+      </nav>
+      <div>
+        <a href="/jovenes/">EPYL for Youngs</a>
+        <a href="{{ site.ved_url }}/" data-i18n="nav.church">VED Church</a>
+        <a href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/ministerioepyl" target="_blank" rel="noopener">Facebook</a>
+        {% if site.instagram %}<a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram</a>{% endif %}
+        <a href="mailto:{{ site.contacto }}">{{ site.contacto }}</a>
       </div>
-      <div class="footer-col">
-        <span class="label" data-i18n="footer.connect">Connect</span>
-        <a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a>
-        <a href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener">YouTube · EPYL</a>
-        <a href="https://www.facebook.com/ministerioepyl" target="_blank" rel="noopener">Facebook · EPYL</a>
-        {% if site.instagram %}<a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram · {{ site.instagram }}</a>{% endif %}
-      </div>
-      <div class="footer-col">
-        <span class="label" data-i18n="footer.language">Language</span>
+      <div>
         <a href="#" data-lang="en">English</a>
         <a href="#" data-lang="es">Español</a>
-        <a href="#" data-lang="de">Deutsch</a>
         <a href="#" data-lang="fr">Français</a>
+        <a href="#" data-lang="de">Deutsch</a>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <span id="copyrightLine" data-i18n="footer.copyright">© {year} Cristobal Churata · VED Church &amp; EPYL Ministry, Cusco, Peru</span>
-      <span><a href="/privacidad/" data-i18n="privacy.title">Privacy</a> · <span data-i18n="footer.built">Built in faith</span></span>
-    </div>
+    <p class="footer-bottom"><span id="copyrightLine" data-i18n="footer.copyright">© {year} Cristobal Churata · VED Church &amp; EPYL Ministry, Cusco, Peru</span> <a href="/privacidad/" data-i18n="privacy.title">Privacy</a>{% if inicio %} <span><span data-i18n="footer.relief">Relief</span>: Terrain Tiles (SRTM, GMTED2010, USGS; ETOPO1, NOAA)</span>{% endif %}</p>
   </div>
 </footer>
 
+<nav class="abajo" id="abajo" aria-label="EPYL">
+  <a href="{% if inicio %}#inicio{% else %}/{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.500V20h12V9.500"/></svg><span data-i18n="nav.home">Home</span></a>
+  <a href="/#cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M10.500 8.500v4l3.500-2z"/></svg><span data-i18n="nav.courses">Courses</span></a>
+  <a href="{% if inicio %}#agenda{% else %}/agenda/{% endif %}"{% if page.url == "/agenda/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span data-i18n="nav.agenda">Calendar</span></a>
+  <a href="{% if inicio %}#cartas{% else %}/updates/{% endif %}"{% if page.url contains "/updates/" or page.url == "/archivo/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg><span data-i18n="nav.letters">Letters</span></a>
+  <a href="{% if inicio %}#apoyar{% else %}/give/{% endif %}"{% if page.url == "/give/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z"/></svg><span data-i18n="nav.support">Give</span></a>
+</nav>
 
 <dialog class="lightbox" id="lightbox"><img alt=""><p></p></dialog>
 <script src="/assets/js/i18n.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/assets/js/i18n-epyl.js?v={{ site.time | date: "%s" }}"></script>
-<script src="/assets/js/main.js?v={{ site.time | date: "%s" }}"></script>
+{% if inicio %}<script src="/assets/js/datos.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/assets/js/mapa.js?v={{ site.time | date: "%s" }}"></script>
+<script src="/assets/js/inicio.js?v={{ site.time | date: "%s" }}"></script>
+{% endif %}<script src="/assets/js/main.js?v={{ site.time | date: "%s" }}"></script>
 </body>
 </html>

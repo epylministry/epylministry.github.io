@@ -4,8 +4,8 @@ title: "Apreciados colaboradores"
 title_es: "Apreciados colaboradores"
 kind: Archive
 place: "Cusco"
-excerpt: "(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgO4AtnWPWTN_q7Vn9WbNuJlyWFRcJMKmFSTGgK6VAk6Mis7yPXxXTpIA1PvA8nwEIrABBB1GDzvwSYFR7U7iFPm7LJIwXNuwwJ-YJDReZDiDiGVLChyphenhyphenSuUu9Na30lHOPhAfaBC93Z-Eg/s1600/ce…"
-excerpt_es: "(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgO4AtnWPWTN_q7Vn9WbNuJlyWFRcJMKmFSTGgK6VAk6Mis7yPXxXTpIA1PvA8nwEIrABBB1GDzvwSYFR7U7iFPm7LJIwXNuwwJ-YJDReZDiDiGVLChyphenhyphenSuUu9Na30lHOPhAfaBC93Z-Eg/s1600/ce…"
+excerpt: "Agradecemos sus oraciones y colaboración en el amado Señor Jesucristo, quien es nuestro redentor."
+excerpt_es: "Agradecemos sus oraciones y colaboración en el amado Señor Jesucristo, quien es nuestro redentor."
 original: "https://venidcusco.blogspot.com/2011/09/apreciados-colaboradores.html"
 es_only: true
 image: /assets/img/posts/archivo/apreciados-colaboradores/apreciados-colaboradores-01.jpg

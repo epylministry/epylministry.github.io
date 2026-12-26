@@ -8,18 +8,7 @@
   /* ---------- Year in footer (copyright line uses a {year} token, see i18n.js) ---------- */
   window.SITE_YEAR = new Date().getFullYear();
 
-  document.querySelector(".nav__links [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
-
-  /* ---------- "New" pill: one item at a time, changing every few seconds ---------- */
-  const pillItems = document.querySelectorAll("#newsPill a");
-  if (pillItems.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let on = 0;
-    setInterval(() => {
-      pillItems[on].classList.remove("is-on");
-      on = (on + 1) % pillItems.length;
-      pillItems[on].classList.add("is-on");
-    }, 5000);
-  }
+  document.getElementById("idioma").addEventListener("change", (e) => applyLang(e.target.value));
 
   /* ---------- Impact map: draws itself once it is on screen ---------- */
   document.querySelectorAll(".map").forEach((map) => {
@@ -29,7 +18,7 @@
   });
 
   /* ---------- Give questionnaire: bring each new step into view, copy numbers, send the optional note ---------- */
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-7_bQwvm407DKi0c2EkBtoyVnK6eZbVilCd8vu3LpPFIqsLMiaDjwZQEk0cFqRRc/exec"; // Google Apps Script web app (herramientas/apoyo in the private repo); while empty, falls back to email
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-7_bQwvm407DKi0c2EkBtoyVnK6eZbVilCd8vu3LpPFIqsLMiaDjwZQEk0cFqRRc/exec"; // while empty, falls back to email
   const TURNSTILE_KEY = "0x4AAAAAAGBjiXH6-nuFCg-d"; // Cloudflare Turnstile site key (public by design)
   // Cloudflare's check loads only when someone is about to send something, once per page
   const tsQueue = [];
@@ -152,15 +141,13 @@
 
   /* ---------- Calendar: past activities hide from the short lists and fade in the year grid; dates and months follow the visitor's language ---------- */
   const today = new Date().toISOString().slice(0, 10);
-  document.querySelectorAll("#agenda .agenda-list [data-end]").forEach((li) => { if (li.dataset.end < today) li.hidden = true; });
-  const agenda = document.getElementById("agenda");
-  if (agenda && !agenda.querySelector(".agenda-list li:not([hidden])")) agenda.querySelector(".agenda-list").hidden = true;
+  document.querySelectorAll(".agenda-list").forEach((ul) => {
+    ul.querySelectorAll("[data-end]").forEach((li) => { li.hidden = li.dataset.end < today; });
+    ul.hidden = !ul.querySelector("li:not([hidden])");
+  });
   document.querySelectorAll(".month__acts li").forEach((a) => a.classList.toggle("is-gone", a.dataset.end < today));
   document.querySelectorAll(".cal__d").forEach((d) => { d.classList.toggle("is-gone", d.dataset.day < today); d.classList.toggle("is-today", d.dataset.day === today); });
   document.querySelectorAll(".month").forEach((m) => m.classList.toggle("is-now", m.dataset.month === today.slice(0, 7)));
-  const nextUp = document.getElementById("nextUp");
-  const next = nextUp && [...nextUp.querySelectorAll("a[data-end]")].find((a) => a.dataset.end >= today);
-  if (next) { next.hidden = false; nextUp.hidden = false; }
   const dateRanges = () => {
     const lang = document.documentElement.lang;
     document.querySelectorAll(".agenda__date:not(.agenda__date--days)").forEach((t) => {

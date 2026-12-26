@@ -2,76 +2,125 @@
 layout: default
 seo_title: "EPYL: Equipando Pastores y Líderes en Cusco, Perú"
 image: /assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg
+no_subscribe: true
 ---
-<header class="hero" style="background-image:url(/assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg)">
-  <div class="hero__content wrap">
-    <span class="hero__eyebrow" data-i18n="hero.eyebrow">A missionary family in the Andes</span>
-    <h1 class="hero__title" data-i18n-html="hero.title">Find out what <em>God</em> is doing in Peru.</h1>
-    <p class="hero__sub" data-i18n="hero.sub">For over twenty-five years, Cristobal Churata has given his life and time to the Quechua-speaking towns around Cusco — now planting a church, and raising up the next generation of pastors and leaders.</p>
-    <div class="hero__cta">
-      <a href="/story/" class="btn on-dark" data-i18n="hero.cta_story">Meet the Family</a>
-      <a href="/give/" class="btn solid" data-i18n="hero.cta_support">Support the Work</a>
+<div class="wrap" id="inicio">
+  <div class="port">
+    <picture><source media="(max-width: 600px)" srcset="/assets/img/inicio/portada-celular.webp"><img src="/assets/img/inicio/portada.webp" alt="" fetchpriority="high"></picture>
+    <div>
+      <h1 data-i18n-html="hero.title">Find out what God is doing in Peru.</h1>
+      <p data-i18n="ini.sub">Since 2010 we have been training Quechua and Aymara pastors in Cusco, Apurímac and Puno.</p>
+      <div class="fila"><a class="btn claro" href="#cursos" data-i18n="ini.ver_cursos">See the courses</a><a class="btn oro" href="#apoyar" data-i18n="hero.cta_support">Support the Work</a></div>
     </div>
   </div>
-</header>
+  <p class="prox" id="proxact"></p>
+</div>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="label" data-i18n="home.label">The work</span>
-      <h2 class="h-section" data-i18n="home.title">One family, one church, many pastors.</h2>
+<section class="wrap dos" id="historia">
+  <div>
+    <h2 class="h-section" data-i18n="home.title">One family, one church, many pastors.</h2>
+    <p data-i18n="hero.sub">For over twenty-five years, Cristobal Churata has given his life and time to the Quechua-speaking towns around Cusco — now planting a church, and raising up the next generation of pastors and leaders.</p>
+    <a class="link" href="/story/" data-i18n="hero.cta_story">Meet the Family</a>
+  </div>
+  <img src="/assets/img/inicio/familia.webp" alt="Cristobal Churata, Celia Berna" loading="lazy" width="956" height="717">
+</section>
+
+<section class="wrap" id="cursos">
+  <h2 class="h-section" data-i18n="ini.cursos_t">Study with us</h2>
+  <p class="lead" data-i18n="ini.cursos_p">The program has ten modules. The ones we have recorded are here: watch the classes in order and review before the next in-person module. The classes are in Spanish.</p>
+  <div class="caja curso">
+    <div class="modulos"><input class="busca" type="search" id="busca"><div id="modulos" role="tablist"></div></div>
+    <div class="aula" id="aula" aria-live="polite"></div>
+  </div>
+  <p class="despues"><a class="link" href="/epyl/" data-i18n="footer.program">The EPYL program</a><a class="link" href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener" data-i18n="yt.btn">Visit the YouTube channel</a></p>
+</section>
+
+<section class="wrap" id="agenda">
+  <h2 class="h-section"><span data-i18n="nav.agenda">Calendar</span> {{ site.data.agenda.first.start | date: "%Y" }}</h2>
+  <div class="fila" id="filtros" role="group"></div>
+  <div class="tira" id="tira"></div>
+  <div class="caja evento" id="evento" aria-live="polite"></div>
+  <p class="despues"><a class="link" href="/agenda/" data-i18n="agenda.see_year">See the whole year</a></p>
+</section>
+
+<div class="wrap">
+  <div class="otra youngs">
+    <div>
+      <img class="logo" src="/assets/img/jovenes/epyl-for-youngs-horizontal.svg" alt="EPYL for Youngs">
+      <h2 class="h-section" data-i18n="ini.jov_t">Are you young and already serving in your church?</h2>
+      <p data-i18n="ini.jov_p">The same program, with teachers from seminaries in Peru, now for young people too.</p>
+      <a class="btn solid" href="/jovenes/" data-i18n="ini.jov_b">Discover EPYL for Youngs</a>
     </div>
-    <div class="doors reveal">
-      <div class="door"><img src="/assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-02.s.jpg" alt="" loading="lazy"><div><h3 data-i18n="nav.story">Our Story</h3><p data-i18n="home.door1">How a young man from Cusco was found by God and called to serve his own people.</p><a class="btn on-dark" href="/story/" data-i18n="home.read">Read</a></div></div>
-      <div class="door"><img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.s.jpg" alt="" loading="lazy"><div><h3 data-i18n="nav.church">VED Church</h3><p data-i18n="home.door2">A young Baptist church in Cusco, preaching the empty tomb to every soul in the city.</p><a class="btn on-dark" href="https://ved-ministry.github.io/church/" data-i18n="door.visit">Visit its site</a></div></div>
-      <div class="door"><img src="/assets/img/posts/2026-11-desaguadero/epyl-training-desaguadero-2026-02.s.jpg" alt="" loading="lazy"><div><h3>EPYL</h3><p data-i18n="home.door3">Training Quechua and Aymara pastors who have little schooling and a deep hunger for the Word.</p><a class="btn on-dark" href="/epyl/" data-i18n="home.read">Read</a></div></div>
-    </div>
+    <img class="foto" src="/assets/img/inicio/maestro.webp" alt="" loading="lazy" width="577" height="324">
+  </div>
+</div>
+
+<section class="wrap" id="mapa"><div class="caja mapa">
+  <div class="titulo" id="titulo"><h2 class="h-section" data-i18n="ini.mapa_t">The places where we serve</h2><p class="lead" data-i18n="ini.mapa_p">Choose a place to see its letters and its next date.</p></div>
+  <div class="escena" id="escena">
+    <div class="plano" id="plano" hidden></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="rutas" aria-hidden="true"></canvas>
+    <div class="lugares" id="lugares"></div>
+    <div class="zoom"><button type="button" id="zona"></button><button type="button" id="menos">−</button><button type="button" id="mas">+</button></div>
+  </div>
+  <aside class="ficha" id="ficha" aria-live="polite" hidden></aside>
+  <div class="anios"><output id="anio" for="rango"></output><input type="range" id="rango"><p id="aniotxt"></p></div>
+</div></section>
+
+<section class="paisajes">
+  <div class="wrap cab"><h2 class="h-section" data-i18n="ini.tierra_t">The land where we serve</h2><div class="flechas"><button type="button" id="ant">‹</button><button type="button" id="sig">›</button></div></div>
+  <div class="fotos" id="fotos" tabindex="0">
+    <figure><img src="/assets/img/inicio/huaracco.webp" alt="" loading="lazy" width="1500" height="1000"><figcaption><b>Huaracco, Chumbivilcas</b><a class="link" href="/updates/el-hierro-se-saca-del-polvo/" data-i18n="ini.leer">Read the letter</a></figcaption></figure>
+    <figure><img src="/assets/img/inicio/titicaca.webp" alt="" loading="lazy" width="1500" height="1000"><figcaption><b data-i18n="ini.f_titicaca">Lake Titicaca, Desaguadero</b><a class="link" href="/updates/peru-highlands/" data-i18n="ini.leer">Read the letter</a></figcaption></figure>
+    <figure><img src="/assets/img/inicio/flor.webp" alt="" loading="lazy" width="1500" height="1000"><figcaption><b data-i18n="ini.f_flor">Bible hike, 2025</b><a class="link" href="/updates/caminata-biblica/" data-i18n="ini.leer">Read the letter</a></figcaption></figure>
+    <figure><img src="/assets/img/inicio/kosnipata.webp" alt="" loading="lazy" width="1500" height="1000"><figcaption><b data-i18n="ini.f_kosnipata">Kosñipata, where the jungle begins</b><a class="link" href="/updates/del-trabajo-de-vuestro-amor/" data-i18n="ini.leer">Read the letter</a></figcaption></figure>
   </div>
 </section>
 
-<div class="next-up" id="nextUp" hidden><div class="wrap">
-  <span class="label" data-i18n="agenda.next">Next</span>
-  {% for a in site.data.agenda %}<a href="/agenda/" data-end="{{ a.end | date: '%Y-%m-%d' }}" hidden><b>{% if a.course %}{% include tx.html o=a f="course" %}{% else %}<span data-i18n="agenda.{{ a.kind }}">{% case a.kind %}{% when "vbs" %}Vacation Bible School{% when "trip" %}Visits to churches{% when "congress" %}Congress{% else %}EPYL training{% endcase %}</span>{% endif %}</b> · {% include tx.html o=a f="place" %} · <time class="agenda__date" data-start="{{ a.start | date: '%Y-%m-%d' }}" data-end="{{ a.end | date: '%Y-%m-%d' }}">{{ a.start | date: '%-d' }}–{{ a.end | date: '%-d %b %Y' }}</time></a>{% endfor %}
-  <a class="btn on-dark next-up__btn" href="/agenda/" data-i18n="agenda.see_activities">See this year’s activities</a>
-</div></div>
-
-<section class="noise" style="background:var(--paper-2);">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="label" data-i18n="blog.eyebrow">Field Notes</span>
-      <h2 class="h-section" data-i18n="home.latest">Latest from the field</h2>
-    </div>
-    <div class="cards">{% assign cartas = site.posts | where_exp: "p", "p.kind != 'Church'" %}{% for post in cartas limit: 3 %}{% include post-card.html %}{% endfor %}</div>
-    <p style="margin-top:var(--m-l)"><a class="btn" href="/updates/" data-i18n="home.all">See all updates</a></p>
+<section class="wrap vidas">
+  <h2 class="h-section" data-i18n="ini.vidas_t">Lives God is using</h2>
+  <div class="cards">
+    <article class="card"><img src="/assets/img/inicio/gil.webp" alt="Gil José Laura Ururi" loading="lazy" width="720" height="720"><h3>Gil José Laura Ururi</h3><p data-i18n="ini.gil">He came to Christ at 49. With only five years of school, he studied every module in Desaguadero, graduated in 2014 and today pastors a church.</p><a class="link" href="/updates/testimonio-del-pastor-jose-laura-ururi/" data-i18n="ini.gil_b">Read his testimony</a></article>
+    <article class="card"><img src="/assets/img/inicio/silvestre.webp" alt="Silvestre Flórez" loading="lazy" width="720" height="720"><h3>Silvestre Flórez</h3><p data-i18n="ini.silvestre">Over eighty years old, he takes two vehicles from Mollepata to reach every module in Curahuasi. Today he prays for a young man to carry on the church.</p><a class="link" href="/updates/a-seguir-sembrando/" data-i18n="ini.silvestre_b">Read his story</a></article>
+    <article class="card"><img src="/assets/img/inicio/graduacion.webp" alt="" loading="lazy" width="494" height="494"><h3 data-i18n="ms.title">The first graduation</h3><p data-i18n="ini.grad">August 2014, Desaguadero. Eight brothers and sisters finished the three-year program.</p><a class="link" href="/updates/equipar-y-fortalecer-la-primera-graduacion/" data-i18n="ms.btn1">See the graduation</a></article>
   </div>
 </section>
 
-<section>
-  <div class="wrap journey">
-    <div class="sec-head">
-      <span class="label" data-i18n="map.eyebrow">Since 2011</span>
-      <h2 class="h-section" data-i18n="map.title">Fifteen years on the road</h2>
-      <p class="body-text" data-i18n="map.intro">It all starts in Cusco. Each line is a place the ministry reached; choose one to read the letter where it first appears.</p>
-    </div>
-    {% include impact-map.html %}
-    {% assign arch = site.posts | where: "kind", "Archive" %}
-    {% assign k = site.time | date: "%j" | modulo: arch.size %}
-    {% assign post = arch[k] %}
-    <div class="from-archive">
-      <span class="label" data-i18n="arch.today">From the archive</span>
-      <h3><a href="{{ post.url }}">{% include tx.html o=post f="title" %}</a></h3>
-      <span class="date"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%b %-d, %Y" }}</time> · {{ post.place }}</span>
-      <a class="btn" href="/archivo/" data-i18n="arch.btn">Explore the archive since 2011</a>
-    </div>
+<div class="wrap">
+  <div class="otra iglesia">
+    <div><h2 data-i18n="ini.ved_t">Come and VED (see) the place.</h2><p id="ved">Our church in San Jerónimo, Cusco. Main service on Sundays, 4 to 6 p.m.</p><a class="btn claro" href="{{ site.ved_url }}/" data-i18n="ini.ved_b">Visit the church website</a></div>
+    <img src="/assets/img/inicio/iglesia.webp" alt="" loading="lazy" width="841" height="631">
+  </div>
+</div>
+
+<section class="wrap" id="cartas">
+  <h2 class="h-section" data-i18n="home.latest">Latest from the field</h2>
+  <div class="cards ultimas">{% assign cartas = site.posts | where_exp: "p", "p.kind != 'Church'" %}{% for post in cartas limit: 3 %}{% include post-card.html %}{% endfor %}</div>
+  <div class="caja archivo">
+    <h3 data-i18n="ini.todas_t">Every letter since 2010</h3>
+    {% assign arch = site.posts | where: "kind", "Archive" %}{% assign k = site.time | date: "%j" | modulo: arch.size %}{% assign hoy = arch[k] %}
+    <p class="delarchivo"><span data-i18n="arch.today">From the archive</span>, {{ hoy.date | date: "%Y" }}: <a class="link" href="{{ hoy.url }}">{% include tx.html o=hoy f="title" %}</a></p>
+    <input class="busca" type="search" id="buscac">
+    <div class="anioc" id="anioc"></div>
+    <p class="cuenta" id="cuenta" role="status"></p>
+    <ul class="lista" id="lista"></ul>
+    <p class="fila"><button type="button" class="btn" id="mascartas" data-i18n="ini.mas">Show more letters</button><a class="btn" href="/archivo/" data-i18n="arch.btn">Explore the archive since 2011</a></p>
   </div>
 </section>
 
-<section class="dark noise">
-  <div class="wrap">
-    <div class="quote-card reveal" style="margin:0">
-      <p data-i18n="story.quote">"I do not account my life of any value to myself, if only I may finish my course and the ministry I received from the Lord Jesus — to testify to the gospel of the grace of God."</p>
-      <cite data-i18n="story.quote_cite">Acts 20:24 · Cristobal's life verse</cite>
-    </div>
-    <div class="row gap-s" style="margin-top:var(--m-l)"><a class="btn on-dark" href="/give/" data-i18n="hero.cta_support">Support the Work</a><a class="btn on-dark" href="/give/#servir" data-i18n="church.cta_btn1">Plan a Visit</a><a class="btn on-dark" href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener" data-i18n="yt.btn">Visit the YouTube channel</a></div>
+<div class="wrap"><div class="cita"><img src="/assets/img/inicio/atardecer.webp" alt="" loading="lazy"><blockquote><span data-i18n="ini.cita">“I do not account my life of any value to myself, if only I may finish my course”</span><cite data-i18n="ini.cita_de">Acts 20:24, Cristobal’s life verse</cite></blockquote></div></div>
+
+<section class="panel" id="apoyar"><div class="wrap panel__dos">
+  <div>
+    <h2 class="h-section" data-i18n="support.title">Stand with the work in Cusco</h2>
+    <ul class="formas">
+      <li><a href="/give/"><b data-i18n="ini.dar">Give</b><span data-i18n="ini.dar_p">Trainings, the church and the missionary family. From Peru or abroad.</span></a></li>
+      <li><a href="/give/#support"><b data-i18n="ini.orar">Pray and encourage</b><span data-i18n="ini.orar_p">Send a few words: the family reads every message.</span></a></li>
+      <li><a href="/give/#servir"><b data-i18n="ini.servir">Come and serve</b><span data-i18n="ini.servir_p">Evangelism, teaching, construction, Vacation Bible School.</span></a></li>
+    </ul>
   </div>
-</section>
+  <div>
+    <h2 class="h-section" data-i18n="subscribe.title">Want to receive updates from the ministry?</h2>
+    <p class="body-text" data-i18n="subscribe.intro">New trainings, photos from the field, and prayer requests — sent to your inbox whenever there is news from Cusco.</p>
+    {% include subscribe-form.html %}
+  </div>
+</div></section>

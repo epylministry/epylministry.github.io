@@ -23,7 +23,7 @@ En [EPYL for Youngs](/jovenes/), al registrarte o inscribirte a un módulo, tamb
 Para responderte, agradecerte y, si te suscribiste, enviarte novedades del ministerio. No los vendemos ni los cedemos con fines comerciales. Este sitio no procesa pagos.
 
 ## Cookies
-No usamos cookies de publicidad ni de seguimiento. El sitio recuerda tu idioma y cuenta las visitas de forma anónima.
+No usamos cookies de publicidad ni de seguimiento. El sitio recuerda en tu equipo tu idioma y las clases que marcas como vistas, y cuenta las visitas de forma anónima.
 
 ## Proveedores
 Para alojar el sitio y recibir los formularios usamos proveedores externos de confianza, que tratan los datos solo para prestar ese servicio.
@@ -48,7 +48,7 @@ In [EPYL for Youngs](/jovenes/), when you register or sign up for a module, also
 To answer you, to thank you and, if you subscribed, to send you ministry updates. We do not sell it or pass it on for commercial purposes. This site does not process payments.
 
 ## Cookies
-We use no advertising or tracking cookies. The site remembers your language and counts visits anonymously.
+We use no advertising or tracking cookies. The site remembers, on your device, your language and the classes you mark as watched, and it counts visits anonymously.
 
 ## Service providers
 To host the site and receive the forms we rely on trusted outside providers, who handle the data only to provide that service.
@@ -73,7 +73,7 @@ Bei [EPYL for Youngs](/jovenes/) bei der Anmeldung zu einem Modul zusätzlich Ih
 Um Ihnen zu antworten, Ihnen zu danken und Ihnen, wenn Sie sich angemeldet haben, Neuigkeiten zu senden. Wir verkaufen sie nicht und geben sie nicht zu kommerziellen Zwecken weiter. Diese Website wickelt keine Zahlungen ab.
 
 ## Cookies
-Wir verwenden keine Werbe- oder Tracking-Cookies. Die Website merkt sich Ihre Sprache und zählt Besuche anonym.
+Wir verwenden keine Werbe- oder Tracking-Cookies. Die Website merkt sich auf Ihrem Gerät Ihre Sprache und die Lektionen, die Sie als gesehen markieren, und zählt Besuche anonym.
 
 ## Dienstleister
 Für das Hosting und den Empfang der Formulare nutzen wir vertrauenswürdige externe Dienstleister, die die Daten nur zur Erbringung dieses Dienstes verarbeiten.
@@ -98,7 +98,7 @@ Sur [EPYL for Youngs](/jovenes/), lors de l’inscription à un module, aussi vo
 À vous répondre, à vous remercier et, si vous êtes inscrit, à vous envoyer des nouvelles du ministère. Nous ne les vendons pas et ne les cédons pas à des fins commerciales. Ce site ne traite aucun paiement.
 
 ## Cookies
-Nous n’utilisons aucun cookie publicitaire ni de suivi. Le site garde votre langue et compte les visites de façon anonyme.
+Nous n’utilisons aucun cookie publicitaire ni de suivi. Le site garde sur votre appareil votre langue et les leçons que vous marquez comme vues, et compte les visites de façon anonyme.
 
 ## Prestataires
 Pour héberger le site et recevoir les formulaires, nous faisons appel à des prestataires externes de confiance, qui ne traitent les données que pour fournir ce service.

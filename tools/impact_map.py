@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Builds _includes/impact-map.html: Peru and Bolivia as SVG, and one dot per place sized by how many
 updates mention it up to each year. Rerun after adding updates:  python3 tools/impact_map.py
-Needs geopandas<1.0 (it ships the Natural Earth outlines)."""
+It also writes _data/lugares.json, the places each update mentions, used by the map and the letters of the home page.
+Needs geopandas<1.0 (it ships the Natural Earth outlines); without it only the JSON is written."""
 import re, glob, json, math, warnings
 from collections import defaultdict
 warnings.filterwarnings('ignore')
-import geopandas as gpd
 # name, lat, lon, words that mean this place in the texts
 PLACES = [
  ('Cusco', -13.53, -71.97, ['Cusco', 'Cuzco', 'Ven-Id', 'VED']), ('Calca', -13.32, -71.95, ['Calca', 'Lamay', 'Arín', 'Valle Sagrado', 'Urubamba']),
@@ -22,13 +22,18 @@ W, N = -83.4, -3.4  # top-left corner of the frame; the land outside it fades ou
 K = 41.3; C = math.cos(math.radians(11))
 xy = lambda lat, lon: ((lon - W) * K * C, (N - lat) * K)
 VW, VH = xy(-23.0, -62.2)
-count = defaultdict(lambda: defaultdict(int)); link = {}
+count = defaultdict(lambda: defaultdict(int)); link = {}; cartas = {}
 for f in sorted(glob.glob('_posts/*.md')):
     year = int(f.split('/')[-1][:4]); text = open(f).read()
-    for name, _, _, words in PLACES:
+    cartas[f.split('/')[-1][11:-3]] = []
+    for i, (name, _, _, words) in enumerate(PLACES):
         if any(re.search(r'(?<![\w])' + re.escape(w) + r'(?![\w])', text) for w in words):
             count[name][year] += 1
+            cartas[f.split('/')[-1][11:-3]].append(i)
             link.setdefault(name, '/updates/' + f.split('/')[-1][11:-3] + '/')  # the letter where the place first appears
+lugares = [{'n': n, 'lat': lat, 'lon': lon} for n, lat, lon, _ in PLACES]
+json.dump({'lugares': lugares, 'cartas': cartas}, open('_data/lugares.json', 'w'), ensure_ascii=False)
+import geopandas as gpd
 first = {n: min(c) for n, c in count.items()}
 total = {n: sum(c.values()) for n, c in count.items()}
 ERAS = [(2011, 2013, 'era1', 'The beginnings'), (2014, 2018, 'era2', 'The training years'), (2019, 2099, 'era3', 'Today')]  # colours live in layout.css
