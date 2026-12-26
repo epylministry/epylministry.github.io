@@ -1,0 +1,114 @@
+---
+layout: null
+permalink: /jovenes/
+seo_title: "EPYL for Youngs: formación de líderes espirituales"
+title: EPYL for Youngs
+description: "EPYL for Youngs: formación para jóvenes que ya sirven en su iglesia, con el mismo programa con el que EPYL capacita a pastores laicos. Agenda 2027 e inscripción a los módulos."
+image: /assets/img/jovenes/compartir-1200x630.jpg
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% seo title=false %}
+<title>{{ page.seo_title }}</title>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/jovenes.css?v={{ site.time | date: "%s" }}">
+<link rel="icon" type="image/svg+xml" href="/assets/img/jovenes/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/jovenes/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/jovenes/apple-touch-icon.png">
+<meta name="theme-color" content="#f2f2ee">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/jovenes/" aria-label="EPYL for Youngs, inicio"><img src="/assets/img/jovenes/epyl-for-youngs-horizontal.svg" alt="EPYL for Youngs" width="267" height="100"></a>
+    <nav class="links" aria-label="Secciones"><a href="#porque">Por qué</a><a href="#agenda">Agenda</a><a href="#registro">Registro</a></nav>
+    <span class="sp"></span>
+    <button class="mine" id="mine" type="button" hidden>Mis inscripciones <i id="mine-n">0</i></button>
+    <a class="b p nav-cta" href="#registro">Regístrate</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-txt">
+          <span class="tag">Nuevo en 2027</span>
+          <h1>EPYL for Youngs</h1>
+          <p>Un espacio de formación para jóvenes que ya sirven en su iglesia. Usamos el mismo programa con el que EPYL capacita a pastores laicos desde 2010, con maestros de seminarios del Perú.</p>
+          <div class="row"><a class="b p" href="#agenda">Ver la agenda</a><a class="b k" href="#registro">Regístrate</a></div>
+          <ul class="facts" id="hero-facts"></ul>
+        </div>
+        {%- comment -%} Cambia VIDEO_URL por el enlace del video de lanzamiento (YouTube o Instagram). {%- endcomment -%}
+        <a class="video" href="{{ page.video_url | default: 'https://www.youtube.com/@ministerioepyl' }}" target="_blank" rel="noopener">
+          <img src="/assets/img/fotos/grupo-curahuasi.jpg" alt="" loading="eager">
+          <span>Ver el video de lanzamiento</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="porque">
+    <div class="wrap why">
+      <h2>¿Por qué EPYL for Youngs?</h2>
+      <div>
+        <p>Desde 2010, EPYL capacita a pastores y líderes que sirven en las iglesias del campo de Cusco y Puno. En esas mismas iglesias hay jóvenes que ya predican, enseñan a los niños, dirigen la alabanza o ayudan a ordenar la vida de la congregación, muchas veces sin haber recibido una formación para hacerlo.</p>
+        <p>EPYL for Youngs les ofrece el mismo sistema de enseñanza que usamos con los pastores laicos: módulos de varios días, con maestros de seminarios del Perú, pensados para estudiar con calma y volver a servir en la iglesia local.</p>
+        <p class="lema">El hombre bien preparado debe ser de sana doctrina, y la doctrina cambia vidas y trasciende.</p>
+        <blockquote class="verse">Retenedor de la palabra fiel tal como ha sido enseñada, para que también pueda exhortar con sana enseñanza y convencer a los que contradicen.<cite>Tito 1:9, RVR1960</cite></blockquote>
+        <div class="learn">
+          <div class="lc"><b>Teología</b><span>Estudiar las Escrituras con orden, para conocer mejor a Cristo.</span></div>
+          <div class="lc"><b>Gobierno y administración de la iglesia</b><span>Cómo se organiza una iglesia local y cómo se sirve en ella.</span></div>
+          <div class="lc"><b>Liderazgo espiritual saludable</b><span>Servir con buen carácter, en la familia y en la iglesia.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="agenda">
+    <div class="wrap">
+      <div class="agh">
+        <h2>Agenda <span id="year"></span></h2>
+        <label class="toggle"><input type="checkbox" id="only"> <span>Solo semanas con programas</span></label>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="weeks-wrap">
+        <button class="wnav" type="button" id="wprev" aria-label="Semanas anteriores">‹</button>
+        <div class="weeks" id="weeks" role="list"></div>
+        <button class="wnav" type="button" id="wnext" aria-label="Semanas siguientes">›</button>
+      </div>
+      <p class="wtitle" id="wtitle" aria-live="polite"></p>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="registro">
+    <div class="wrap"><div class="reg" id="reg"></div></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>EPYL for Youngs · parte del ministerio EPYL, equipando pastores y líderes</span>
+    <a href="/">Ministerio EPYL</a>
+    <a href="{{ site.ved_url }}/church/">Iglesia VED, Cusco</a>
+    <a href="/#agenda">Agenda completa</a>
+    {%- if site.instagram and site.instagram != "" %}<a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram</a>{% endif %}
+    <a href="/privacidad/">Privacidad</a>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden></div>
+
+<div id="ts" class="ts"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script id="agenda-data" type="application/json">{{ site.data.agenda | jsonify }}</script>
+<script src="/assets/js/jovenes.js?v={{ site.time | date: "%s" }}" defer></script>
+</body>
+</html>
