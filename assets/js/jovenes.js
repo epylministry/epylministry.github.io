@@ -135,7 +135,7 @@
         h += `<dl><dt>Fechas</dt><dd>${esc(range(e))}</dd>${e.place ? `<dt>Lugar</dt><dd>${esc(e.place)}</dd>` : ""}${e.teacher ? `<dt>Maestro</dt><dd>${esc(e.teacher)}</dd>` : ""}`
           + `<dt>Costo</dt><dd>${esc(e.cost)}</dd>${e.seats ? `<dt>Cupos</dt><dd>${esc(e.seats)}</dd>` : ""}${e.bring ? `<dt>Qué llevar</dt><dd>${esc(e.bring)}</dd>` : ""}</dl>`;
         if (ins) h += `<div class="done"><b>Ya estás inscrito</b>Te esperamos del ${esc(range(e))}.</div><div class="acts"><button type="button" class="b g" data-cancel="${e.id}">Cancelar inscripción</button></div>`;
-        else if (e.past) h += `<p class="sub">Esta actividad ya pasó.</p><div class="acts"><a class="b g" href="https://ved-ministry.github.io/updates/">Ver noticias en el blog</a></div>`;
+        else if (e.past) h += `<p class="sub">Esta actividad ya pasó.</p><div class="acts"><a class="b g" href="/updates/">Ver noticias en el blog</a></div>`;
         else if (!e.open) h += `<p class="sub">Esta actividad no recibe inscripciones desde esta página.</p>`;
         else h += `<div class="acts"><button type="button" class="b p" data-go>${actionLabel(e)}</button><button type="button" class="b g" data-close>Volver a la agenda</button></div>`;
       } else if (S.mode === "form") {

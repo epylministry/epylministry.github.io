@@ -1,12 +1,26 @@
 title: EPYL · Equipando Pastores y Líderes
-description: "EPYL capacita a pastores y líderes quechuas y aymaras en Cusco, Apurímac y Puno desde 2010, con módulos bíblicos de una semana en sus propias iglesias."
+tagline: Equipando pastores y líderes en los Andes del Perú
+description: El ministerio EPYL de Cristobal Churata y su familia, capacitando pastores y líderes quechuas y aymaras en Cusco, Apurímac y Puno. Pastor training in the Andes of Peru.
 lang: es_PE
-url: https://epylministry.github.io
-image: /assets/img/fotos/grupo-desaguadero.jpg
+logo: /assets/img/logos/logo-epyl.png
+image: /assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg
 author: Cristobal Churata
-contacto: iglesiabautistaved@gmail.com
-ved_url: https://ved-ministry.github.io
-youtube: https://youtube.com/@ministerioepyl
-facebook: https://www.facebook.com/ministerioepyl
+social:
+  name: Ministerio EPYL
+  links:
+    - https://www.facebook.com/ministerioepyl
+    - https://www.youtube.com/@ministerioepyl
 plugins: [jekyll-seo-tag, jekyll-sitemap]
-exclude: [README.md, Gemfile, Gemfile.lock]
+defaults:
+  - scope: { path: "assets" }
+    values: { sitemap: false }
+url: https://epylministry.github.io
+permalink: /updates/:title/
+exclude: [tools, README.md, go/README.md]
+
+# Instagram account (without @).
+instagram: "epyl_getsemani"
+
+# Sister site: Iglesia Bautista VED in Cusco
+ved_url: https://ved-ministry.github.io
+contacto: iglesiabautistaved@gmail.com

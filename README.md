@@ -1,7 +1,9 @@
 # EPYL · Equipando Pastores y Líderes
 
-Sitio del ministerio EPYL (Cusco, Perú): capacitación bíblica para pastores y líderes del campo.
+Website of the EPYL ministry of Cristobal Churata and family, Cusco, Peru.
+The Iglesia Bautista VED has its own site: <https://ved-ministry.github.io>.
 
 <https://epylministry.github.io>
 
-© Cristobal Churata · Ministerio EPYL. Las fotos y los textos pertenecen al ministerio y no pueden reutilizarse sin permiso.
+© Cristobal Churata · EPYL Ministry. Photos and texts belong to the ministry and
+may not be reused without permission.
