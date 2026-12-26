@@ -33,7 +33,7 @@
     return {
       id: slug(`${String(a.start).slice(0, 10)}-${title}`), kind: a.kind || "training", title, s, e,
       place: a.place_es || a.place || "", teacher: a.teacher || "",
-      cost: a.cost_es || a.cost || "Cubierto", seats: a.seats, bring: a.bring_es || a.bring || "",
+      cost: a.cost_es || a.cost || "Cubierto", covered: !(a.cost_es || a.cost), seats: a.seats, bring: a.bring_es || a.bring || "",
       open: a.jovenes !== false, past: e < today,
     };
   }).sort((x, y) => x.s - y.s);
@@ -70,7 +70,7 @@
   const nextMod = EV.find((e) => e.kind === "training" && !e.past);
   $("hero-facts").innerHTML = [
     nextMod ? `<li><b>Próximo módulo:</b> ${esc(nextMod.title)}, ${esc(range(nextMod))}</li>` : "",
-    `<li><b>Costo:</b> cubierto</li>`,
+    `<li><b>Programa:</b> sin costo (el viaje va por tu cuenta)</li>`,
     `<li>Maestros de seminarios del Perú</li>`,
   ].join("");
 
@@ -133,7 +133,7 @@
       h += `<span class="tg${ins ? " in" : ""}">${ins ? "Inscrito ✓" : KIND[e.kind]}</span><h2 id="p-title">${esc(e.title)}</h2>`;
       if (S.mode === "detail") {
         h += `<dl><dt>Fechas</dt><dd>${esc(range(e))}</dd>${e.place ? `<dt>Lugar</dt><dd>${esc(e.place)}</dd>` : ""}${e.teacher ? `<dt>Maestro</dt><dd>${esc(e.teacher)}</dd>` : ""}`
-          + `<dt>Costo</dt><dd>${esc(e.cost)}</dd>${e.seats ? `<dt>Cupos</dt><dd>${esc(e.seats)}</dd>` : ""}${e.bring ? `<dt>Qué llevar</dt><dd>${esc(e.bring)}</dd>` : ""}</dl>`;
+          + `<dt>Costo</dt><dd>${esc(e.cost)}${e.covered ? ". El programa no tiene costo para ti; los gastos de viaje y tu bolsa de viaje corren por tu cuenta." : ""}</dd>${e.seats ? `<dt>Cupos</dt><dd>${esc(e.seats)}</dd>` : ""}${e.bring ? `<dt>Qué llevar</dt><dd>${esc(e.bring)}</dd>` : ""}</dl>`;
         if (ins) h += `<div class="done"><b>Ya estás inscrito</b>Te esperamos del ${esc(range(e))}.</div><div class="acts"><button type="button" class="b g" data-cancel="${e.id}">Cancelar inscripción</button></div>`;
         else if (e.past) h += `<p class="sub">Esta actividad ya pasó.</p><div class="acts"><a class="b g" href="/updates/">Ver noticias en el blog</a></div>`;
         else if (!e.open) h += `<p class="sub">Esta actividad no recibe inscripciones desde esta página.</p>`;
