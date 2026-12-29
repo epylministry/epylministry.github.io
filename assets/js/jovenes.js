@@ -54,7 +54,8 @@
   };
   let profile = store.get("epylj_profile", null);
   const enrolled = new Set(store.get("epylj_enrolled", []));
-  const save = () => { store.set("epylj_profile", profile); store.set("epylj_enrolled", [...enrolled]); };
+  let avisos = store.get("epylj_avisos", ""); // el correo que pidió enterarse de fechas nuevas
+  const save = () => { store.set("epylj_profile", profile); store.set("epylj_avisos", avisos); store.set("epylj_enrolled", [...enrolled]); };
 
   const S = { f: "training", only: true, w: 0, mode: null, cur: null, err: "", sending: false };
   const fits = (e) => e.kind === S.f;
@@ -71,7 +72,7 @@
   $("hero-facts").innerHTML = [
     nextMod ? `<li><b>Próximo módulo:</b> ${esc(nextMod.title)}, ${esc(range(nextMod))}</li>` : "",
     `<li><b>Programa:</b> sin costo (el viaje va por tu cuenta)</li>`,
-    `<li>Maestros de seminarios del Perú</li>`,
+    `<li>Maestros y pastores bien preparados</li>`,
   ].join("");
 
   function drawFilters() {
@@ -106,22 +107,20 @@
     $("mine").hidden = enrolled.size === 0;
     $("mine-n").textContent = enrolled.size;
   }
-  // a la vista, solo lo necesario para llamar a la persona; lo demás es opcional
-  const askPastor = (p) => `<div><label for="${p}-pa">Tu pastor <i>(opcional)</i></label><input id="${p}-pa" name="pastor" maxlength="120" placeholder="Su nombre y WhatsApp"></div>`;
-  const fields = (p, pastor) => `
-    <div><label for="${p}-n">Nombre y apellido</label><input id="${p}-n" name="nombre" autocomplete="name" maxlength="80" required></div>
-    <div><label for="${p}-c">WhatsApp</label><input id="${p}-c" name="celular" type="tel" autocomplete="tel" maxlength="25" required></div>
-    <div><label for="${p}-i">Iglesia y ciudad</label><input id="${p}-i" name="iglesia" maxlength="100"></div>
-    ${pastor ? askPastor(p) : ""}
-    <details class="mas"><summary>Añadir correo y edad (opcional)</summary>
-      <div class="two"><div><label for="${p}-e">Correo</label><input id="${p}-e" name="correo" type="email" autocomplete="email" maxlength="120"></div>
-      <div><label for="${p}-a">Edad</label><input id="${p}-a" name="edad" inputmode="numeric" maxlength="3"></div></div></details>
-    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">`;
+  const field = (id, name, label, more) => `<div><label for="${id}">${label}</label><input id="${id}" name="${name}" value="${esc(profile?.[name])}" ${more}></div>`;
+  const askName = (p) => field(p + "-n", "nombre", "Nombre y apellido", 'autocomplete="name" maxlength="80" required');
+  const askCell = (p, opt) => field(p + "-c", "celular", "WhatsApp" + (opt ? " <i>(opcional)</i>" : ""), `type="tel" autocomplete="tel" maxlength="25"${opt ? "" : " required"}`);
+  const askMail = (p, req) => field(p + "-e", "correo", "Correo", `type="email" autocomplete="email" maxlength="120"${req ? " required" : ""}`);
+  const askPastor = (p) => field(p + "-pa", "pastor", "Tu pastor <i>(opcional)</i>", 'maxlength="120" placeholder="Su nombre y WhatsApp"');
+  const TRAP = '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">';
+  // a la vista, solo lo necesario para llamar a la persona
+  const insFields = () => askName("p") + askCell("p") + field("p-i", "iglesia", "Iglesia y ciudad", 'maxlength="100"') + askPastor("p")
+    + `<details class="mas"><summary>Añadir correo y edad (opcional)</summary><div class="two">${askMail("p")}${field("p-a", "edad", "Edad", 'inputmode="numeric" maxlength="3"')}</div></details>` + TRAP;
   function drawReg() {
-    $("reg").innerHTML = `<div><h2>Quedemos en contacto</h2><p>Si te registras, te avisaremos cuando se abra un nuevo módulo. Tus datos quedan guardados en este celular, así que después inscribirte toma un momento.</p></div><div>`
-      + (profile
-        ? `<div class="done"><b>Ya estás registrado</b>Hola, ${esc(profile.nombre)}. Te escribiremos al ${esc(profile.celular || profile.correo)}.<div class="row" style="margin-top:12px"><button type="button" class="b g" style="color:inherit;border-color:rgba(255,255,255,.3)" data-notme>No soy yo</button></div></div>`
-        : `<form class="fm" data-form="reg" novalidate>${fields("r", false)}<p class="err" role="alert">${S.mode === null ? esc(S.err) : ""}</p><button class="b p" type="submit">Registrarme</button></form>`)
+    $("reg").innerHTML = `<div><h2>¿No encuentras una fecha para ti?</h2><p>Durante el año vamos añadiendo módulos. Deja tu correo y te avisamos de cada fecha nueva, para que la tengas en oración.</p></div><div>`
+      + (avisos
+        ? `<div class="done"><b>Te mantendremos al tanto</b>Escribiremos a ${esc(avisos)} cuando haya una fecha nueva.<div class="row" style="margin-top:12px"><button type="button" class="b g" style="color:inherit;border-color:rgba(255,255,255,.3)" data-otro>Usar otro correo</button></div></div>`
+        : `<form class="fm" data-form="reg" novalidate>${askName("r") + askMail("r", true) + askCell("r", true) + TRAP}<p class="err" role="alert"></p><button class="b p" type="submit">Avísame</button></form>`)
       + `</div>`;
   }
   function drawPanel() {
@@ -142,10 +141,11 @@
         else if (e.past) h += `<p class="sub">Esta actividad ya pasó.</p><div class="acts"><a class="b g" href="/updates/">Ver noticias en el blog</a></div>`;
         else if (!e.open) h += `<p class="sub">Actividad del equipo pastoral.</p><div class="acts"><a class="b g" href="/give/#contactForm">Escríbenos</a><button type="button" class="b g" data-close>Volver a la agenda</button></div>`;
         else h += `<div class="acts"><button type="button" class="b p" data-go>${actionLabel(e)}</button><button type="button" class="b g" data-close>Volver a la agenda</button></div>`;
+        if (!ins && !avisos && e.kind === "training") h += `<p class="sub otra"><a href="#registro" data-close>¿No puedes en esas fechas? Te avisamos de las próximas</a></p>`;
       } else if (S.mode === "form") {
-        h += `<p class="sub">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</p><p class="note">Le pediremos a tu pastor una carta de recomendación. Nosotros nos encargamos.</p>` + (profile
+        h += `<p class="sub">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</p><p class="note">Le pediremos a tu pastor una carta de recomendación. Nosotros nos encargamos.</p>` + (profile?.celular
           ? `<div class="done" style="margin-bottom:12px">Te inscribes como <strong>${esc(profile.nombre)}</strong>.</div>${profile.pastor ? "" : `<div class="fm">${askPastor("c")}</div>`}<p class="err" role="alert">${esc(S.err)}</p><div class="acts"><button type="button" class="b p" data-confirm${S.sending ? " disabled" : ""}>${S.sending ? "Enviando…" : "Confirmar inscripción"}</button><button type="button" class="b g" data-notme>No soy yo</button></div>`
-          : `<form class="fm" data-form="ins" novalidate>${fields("p", true)}<p class="err" role="alert">${esc(S.err)}</p><button class="b p" type="submit"${S.sending ? " disabled" : ""}>${S.sending ? "Enviando…" : "Inscribirme"}</button></form>`);
+          : `<form class="fm" data-form="ins" novalidate>${insFields()}<p class="err" role="alert">${esc(S.err)}</p><button class="b p" type="submit"${S.sending ? " disabled" : ""}>${S.sending ? "Enviando…" : "Inscribirme"}</button></form>`);
       } else if (S.mode === "ok") {
         const wa = `https://wa.me/?text=${encodeURIComponent(`Me inscribí en ${e.title} de EPYL for Youngs (${range(e)}). ¿Vienes? ${location.origin}/jovenes/#${e.id}`)}`;
         h += `<div class="done"><b>Ya estás inscrito</b>${esc(e.title)}, del ${esc(range(e))}${e.place ? ", en " + esc(e.place) : ""}. Te escribiremos por WhatsApp o correo.</div>`
@@ -204,11 +204,12 @@
       .then((r) => { if (!r.ok) throw r; return r; });
   }
   // un número o un correo mal escrito es una persona a la que no podremos responder
-  const wrong = (d) => {
+  const wrong = (d, mailOnly) => {
     const n = d.celular.replace(/\D/g, "").length, mail = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(d.correo);
     if (!d.nombre) return "Escribe tu nombre.";
-    if (d.celular ? n < 8 || n > 15 : !d.correo) return d.celular ? "Revisa tu número de WhatsApp." : "Escribe tu WhatsApp para poder responderte.";
-    return d.correo && !mail ? "Revisa tu correo." : "";
+    if (d.celular && (n < 8 || n > 15)) return "Revisa tu número de WhatsApp.";
+    if (!d.celular && !mailOnly && !d.correo) return "Escribe tu WhatsApp para poder responderte.";
+    return (d.correo || mailOnly) && !mail ? (d.correo ? "Revisa tu correo." : "Escribe tu correo para poder avisarte.") : "";
   };
   function enroll(e) {
     S.sending = true; S.err = ""; drawPanel();
@@ -219,7 +220,7 @@
   }
 
   document.addEventListener("click", (ev) => {
-    const t = ev.target.closest("[data-f],[data-w],[data-id],[data-next],[data-go],[data-confirm],[data-cancel],[data-close],[data-notme],#mine,#scrim,#wprev,#wnext");
+    const t = ev.target.closest("[data-f],[data-w],[data-id],[data-next],[data-go],[data-confirm],[data-cancel],[data-close],[data-notme],[data-otro],#mine,#scrim,#wprev,#wnext");
     if (!t) return;
     if (t.dataset.f) { S.f = t.dataset.f; if (!hasFit(WEEKS[S.w])) { const n = WEEKS.findIndex((w) => w.i >= S.w && hasFit(w)); S.w = n >= 0 ? n : Math.max(0, WEEKS.findIndex(hasFit)); } drawAll("smooth"); }
     else if (t.dataset.w) { S.w = +t.dataset.w; drawWeeks(false); drawList(); }
@@ -238,7 +239,8 @@
         .catch(() => { S.sending = false; t.disabled = false; t.textContent = "No se pudo. Tocar otra vez"; });
     }
     else if (t.hasAttribute("data-close") || t.id === "scrim") closePanel();
-    else if (t.hasAttribute("data-notme")) { profile = null; save(); drawAll(false); }
+    else if (t.hasAttribute("data-notme")) { profile = null; avisos = ""; save(); drawAll(false); }
+    else if (t.hasAttribute("data-otro")) { avisos = ""; save(); drawReg(); $("r-e").focus(); }
     else if (t.id === "mine") openPanel("mine");
     else if (t.id === "wprev" || t.id === "wnext") { const s = $("weeks"); s.scrollBy({ left: (t.id === "wnext" ? 1 : -1) * s.clientWidth * 0.8, behavior: "smooth" }); }
   });
@@ -248,13 +250,14 @@
     const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v).trim()]));
     if (d.web) return; // campo trampa para robots
     delete d.web;
-    S.err = wrong(d);
+    S.err = wrong(d, f.dataset.form === "reg");
     if (S.err) { f.querySelector(".err").textContent = S.err; return; }
-    if (f.dataset.form === "ins") { profile = d; save(); const e = EV.find((x) => x.id === S.cur); if (e) enroll(e); return; }
+    if (f.dataset.form === "ins") { profile = { ...profile, ...d }; save(); const e = EV.find((x) => x.id === S.cur); if (e) enroll(e); return; }
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando…";
-    send({ type: "joven_registro", ...d, lang: "es" })
-      .then(() => { profile = d; save(); drawAll(false); })
-      .catch(() => { btn.disabled = false; btn.textContent = "Registrarme"; f.querySelector(".err").textContent = "No pudimos enviar tu registro. Inténtalo otra vez."; });
+    const yo = { ...profile, ...d };
+    send({ type: "joven_registro", ...yo, lang: "es" })
+      .then(() => { profile = yo; avisos = d.correo; save(); drawAll(false); $("reg").querySelector(".done").scrollIntoView({ block: "center", behavior: "smooth" }); })
+      .catch(() => { btn.disabled = false; btn.textContent = "Avísame"; f.querySelector(".err").textContent = "No pudimos guardar tu correo. Inténtalo otra vez."; });
   });
   $("only").addEventListener("change", (ev) => {
     S.only = ev.target.checked;

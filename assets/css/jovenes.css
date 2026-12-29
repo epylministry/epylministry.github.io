@@ -166,6 +166,8 @@ h1, h2, h3, h4 { font-family: var(--font-h); font-weight: 800; letter-spacing: -
 .panel .ph { width: 100%; height: 140px; object-fit: cover; border-radius: var(--r); filter: grayscale(1); margin: 4px 0; }
 .panel .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .panel .sub { color: var(--soft); margin: 0 0 14px; }
+.panel .otra { margin: 16px 0 0; }
+.panel .otra a { display: inline-block; padding: 8px 0; text-underline-offset: 3px; }
 .ml { display: grid; gap: 8px; margin: 12px 0; }
 .mi { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card); border-radius: var(--r-s); padding: 12px 14px; }
 .mi small { display: block; color: var(--soft); }

@@ -1,0 +1,17 @@
+---
+---
+{%- assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign coma = "" -%}
+[{% for a in site.data.agenda %}
+{%- assign kind = a.kind | default: "training" -%}
+{%- if a.jovenes == true or kind == "training" and a.jovenes != false -%}
+{%- assign fin = a.end | default: a.start -%}
+{%- assign m1 = a.start | date: "%-m" | minus: 1 -%}{%- assign m2 = fin | date: "%-m" | minus: 1 -%}
+{%- assign titulo = a.course_es | default: a.course | default: "Capacitación EPYL" -%}
+{%- capture fechas -%}{{ a.start | date: "%-d" }}{% if m1 != m2 %} de {{ meses[m1] }}{% endif %} al {{ fin | date: "%-d" }} de {{ meses[m2] }}{%- endcapture -%}
+{{ coma }}
+  { "id": "{{ a.start | date: "%Y-%m-%d" }}-{{ titulo | slugify: "latin" }}", "titulo": {{ titulo | jsonify }}, "fechas": {{ fechas | jsonify }}, "lugar": {{ a.place_es | default: a.place | default: "" | jsonify }}, "fin": "{{ fin | date: "%Y-%m-%d" }}" }
+{%- assign coma = "," -%}
+{%- endif -%}
+{%- endfor %}
+]
