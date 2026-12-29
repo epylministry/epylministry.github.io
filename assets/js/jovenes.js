@@ -177,6 +177,35 @@
     if (location.hash.length > 1 && EV.some((e) => "#" + e.id === location.hash)) setHash(location.pathname);
     lastFocus?.focus?.({ preventScroll: true });
   }
+  // en celular la tarjeta sigue al dedo y se cierra al jalarla hacia abajo; si está bajada, primero sube su contenido
+  {
+    const p = $("panel"), small = matchMedia("(max-width: 759px)");
+    let x0, y0, t0, dy = 0, state = "";
+    const drop = () => { p.style.transition = p.style.transform = ""; state = ""; dy = 0; };
+    p.addEventListener("touchstart", (ev) => {
+      if (state === "drag") drop();
+      state = small.matches && ev.touches.length === 1 ? "wait" : "";
+      x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; t0 = ev.timeStamp;
+    }, { passive: true });
+    p.addEventListener("touchmove", (ev) => {
+      if (!state) return;
+      const y = ev.touches[0].clientY - y0;
+      if (state === "wait") {
+        if (y > 0 && p.scrollTop <= 0 && y > Math.abs(ev.touches[0].clientX - x0)) { state = "drag"; p.style.transition = "none"; }
+        else if (y) { state = ""; return; }
+        else return;
+      }
+      if (ev.cancelable) ev.preventDefault();
+      dy = Math.max(0, y); p.style.transform = `translateY(${dy}px)`;
+    }, { passive: false });
+    p.addEventListener("touchend", (ev) => {
+      if (state !== "drag") return;
+      const close = dy > 110 || (dy > 30 && dy / (ev.timeStamp - t0) > .5);
+      drop(); if (close) closePanel();
+    });
+    p.addEventListener("touchcancel", drop);
+    $("scrim").addEventListener("touchmove", (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+  }
 
   // envío: cuando SCRIPT_URL esté puesto, va al Apps Script como un formulario simple (sin preflight)
   // captcha invisible: solo se muestra si Cloudflare duda; da un token nuevo para cada envío
