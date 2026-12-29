@@ -2,6 +2,7 @@
 layout: post
 title: "Teach us to number our days"
 title_es: "Enséñanos a contar nuestros días"
+landscape: true
 kind: Report
 place: "Curahuasi · Santo Tomás"
 excerpt: "October and November: Old Testament in Curahuasi, church history in Santo Tomás, and what we are asking God for our family."

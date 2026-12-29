@@ -102,7 +102,7 @@
   <a href="{% if inicio %}#apoyar{% else %}/give/{% endif %}"{% if page.url == "/give/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z"/></svg><span data-i18n="nav.support">Give</span></a>
 </nav>
 
-<dialog class="lightbox" id="lightbox"><img alt=""><p></p></dialog>
+<dialog class="lightbox" id="lightbox"><div class="lightbox__track"></div><p></p><nav><button type="button" data-step="-1" aria-label="‹">‹</button><span></span><button type="button" data-step="1" aria-label="›">›</button></nav></dialog>
 <script src="/assets/js/i18n.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/assets/js/i18n-epyl.js?v={{ site.time | date: "%s" }}"></script>
 {% if inicio %}<script src="/assets/js/datos.js?v={{ site.time | date: "%s" }}"></script>

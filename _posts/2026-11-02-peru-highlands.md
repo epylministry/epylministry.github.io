@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The highlands of Peru are beautiful"
+landscape: true
 kind: Journey
 place: "Lake Titicaca, Puno"
 excerpt: "At 3,800 metres, Desaguadero sits on the shore of Lake Titicaca. Come and see where the Aymara churches live and serve."

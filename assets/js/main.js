@@ -1,5 +1,5 @@
 // ============================================================
-// MAIN — updates filter, lightbox, subscribe, analytics, contact form
+// MAIN — updates filter, photos, subscribe, analytics, contact form
 // ============================================================
 
 (function () {
@@ -201,15 +201,59 @@
     render();
   }
 
-  /* ---------- Photo lightbox ---------- */
+  /* ---------- Photos: on phones a gallery is a strip to swipe, with its position and arrows underneath ---------- */
+  // calls back with the index of the slide in view; returns a function that moves n slides
+  const strip = (track, onMove) => {
+    const slides = track.children;
+    const at = () => { // the slide whose middle is nearest to the middle of the strip
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      const off = [...slides].map((s) => Math.abs(s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - mid));
+      return off.indexOf(Math.min(...off));
+    };
+    const go = (i, behavior = "smooth") => { const s = slides[Math.max(0, Math.min(i, slides.length - 1))]; if (s) track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior }); };
+    track.addEventListener("scroll", () => onMove(at()), { passive: true });
+    return { at, go };
+  };
+  document.querySelectorAll(".gallery").forEach((g) => {
+    const n = g.children.length;
+    if (n < 2) return;
+    const bar = document.createElement("div");
+    bar.className = "gallery__bar" + (g.classList.contains("wrap") ? " wrap" : "");
+    bar.innerHTML = `<button type="button" aria-label="‹">‹</button><span></span><button type="button" aria-label="›">›</button>`;
+    const [prev, pos, next] = bar.children;
+    const show = (i) => { pos.textContent = `${i + 1} / ${n}`; bar.style.setProperty("--p", (i + 1) / n); prev.disabled = i === 0; next.disabled = i === n - 1; };
+    const s = strip(g, show);
+    prev.addEventListener("click", () => s.go(s.at() - 1));
+    next.addEventListener("click", () => s.go(s.at() + 1));
+    show(0);
+    g.after(bar);
+  });
+
+  /* ---------- Photo lightbox: opens on the photo tapped and swipes through the others of the same page ---------- */
   const lightbox = document.getElementById("lightbox");
+  const lbTrack = lightbox?.querySelector(".lightbox__track");
+  let lbPhotos = [];
+  const lbShow = (i) => {
+    const d = lbPhotos[i]?.dataset;
+    if (!d) return;
+    lightbox.querySelector("p").textContent = (document.documentElement.lang === "es" && d.captionEs) || d.caption || "";
+    lightbox.querySelector("nav span").textContent = `${i + 1} / ${lbPhotos.length}`;
+  };
+  const lb = lightbox && strip(lbTrack, lbShow);
   document.addEventListener("click", (e) => {
+    const step = e.target.closest("#lightbox [data-step]");
+    if (step) return lb.go(lb.at() + Number(step.dataset.step));
     if (e.target.closest("#lightbox")) return lightbox.close();
     if (!e.target.matches("[data-zoom]")) return;
-    lightbox.firstElementChild.src = e.target.dataset.zoom || e.target.src;
-    lightbox.lastElementChild.textContent = (document.documentElement.lang === "es" && e.target.dataset.captionEs) || e.target.dataset.caption || "";
+    lbPhotos = [...(e.target.closest(".post, .gallery") || e.target.parentElement).querySelectorAll("[data-zoom]")].filter((p) => p.offsetParent);
+    const i = lbPhotos.indexOf(e.target);
+    lbTrack.replaceChildren(...lbPhotos.map((p, k) => Object.assign(new Image(), { loading: Math.abs(k - i) < 2 ? "eager" : "lazy", alt: p.alt, src: p.dataset.zoom || p.src })));
+    lightbox.classList.toggle("is-single", lbPhotos.length < 2);
     lightbox.showModal();
+    lb.go(i, "instant");
+    lbShow(i);
   });
+  lightbox?.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); lb.go(lb.at() + d); } });
 
   /* ---------- Subscribe + analytics. Both IDs are public by design; the keys stay in the private repo. ---------- */
   const ANALYTICS_ID = "525c73d1-9c99-4be5-af16-321fc4eefe73"; // Umami website id; while empty, nothing is loaded
