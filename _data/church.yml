@@ -1,7 +1,7 @@
 # Public details of VED church. Only what a visitor needs; no street, phone or personal data.
 locality: "San Jerónimo"
 region: "Cusco"
-landmark: "Rama Magisterial"
+landmark: "Derrama Magisterial"
 services:
   - day: Sunday
     day_es: domingo
