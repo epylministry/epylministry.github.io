@@ -321,22 +321,19 @@
     document.querySelectorAll("video").forEach((v) => v.addEventListener("play", () => window.umami?.track("video", { src: v.src.split("/").pop() }), { once: true }));
   }
 
-  /* ---------- Contact form -> mailto fallback (static site, no backend) ---------- */
+  /* ---------- Contact form ---------- */
   const form = document.getElementById("contactForm");
   if (form) {
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("focusin", () => captcha(form, ".form__captcha"), { once: true });
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("f_name").value.trim();
-      const email = document.getElementById("f_email").value.trim();
-      const country = document.getElementById("f_country").value.trim();
-      const reason = document.getElementById("f_reason").value;
-      const message = document.getElementById("f_msg").value.trim();
-
-      const subject = encodeURIComponent(`[VED/EPYL website] ${reason} — ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nCountry: ${country}\nReason: ${reason}\n\nMessage:\n${message}`
-      );
-      window.location.href = `mailto:iglesiabautistaved@gmail.com?subject=${subject}&body=${body}`;
+      const btn = form.querySelector("button[type=submit]"), done = form.querySelector(".form__done"), err = form.querySelector(".form__err");
+      btn.disabled = true;
+      done.hidden = err.hidden = true;
+      send(form, { ...Object.fromEntries(new FormData(form)), type: "pedido", lang: document.documentElement.lang })
+        .then(() => { form.reset(); done.hidden = false; window.umami?.track("message"); })
+        .catch(() => { err.hidden = false; })
+        .finally(() => { btn.disabled = false; resetCaptcha(form); });
     });
   }
 })();

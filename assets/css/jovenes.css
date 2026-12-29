@@ -137,6 +137,9 @@ h1, h2, h3, h4 { font-family: var(--font-h); font-weight: 800; letter-spacing: -
 .fm label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
 .fm input { width: 100%; font: 16px var(--font-b); padding: 12px 13px; min-height: 46px; border-radius: var(--r-s); border: 1px solid var(--line); background: #fff; color: var(--ink); }
 .fm .hp { position: absolute; left: -9999px; }
+.fm i { font-style: normal; font-weight: 400; opacity: .7; }
+.mas summary { font-size: 14px; min-height: 40px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.mas summary::-webkit-details-marker { display: none; }
 .err { color: #c43c00; font-size: 14px; min-height: 1.2em; margin: 0; }
 .reg .err { color: #ffb48f; }
 .done { border-radius: var(--r); background: color-mix(in srgb, var(--acc) 22%, #fff); padding: 18px; color: var(--ink); }

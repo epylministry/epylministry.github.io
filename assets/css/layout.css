@@ -410,6 +410,9 @@
 .subscribe__row .btn:hover { background: var(--ink); border-color: var(--ink); }
 .subscribe__note { margin: 0; font-size: 14px; color: var(--stone-light); }
 @media (max-width: 480px) { .subscribe__row { flex-direction: column; border-radius: 20px; } .subscribe__row .btn { width: 100%; justify-content: center; } }
+.form__done, .form__err { margin: 0; color: var(--paper); }
+.form__err a { color: inherit; }
+.form__captcha:empty { display: none; }
 .form > .btn.on-dark { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
 /* trip planner: the same questionnaire, for people who want to come and serve */

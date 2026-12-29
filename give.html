@@ -93,10 +93,10 @@ description: "Cómo apoyar a la familia Churata y al ministerio EPYL en Cusco, P
 
       <fieldset class="gf__step gf__tell">
         <legend><span>4</span><b data-i18n="gf.q4">Already given? Let us know</b></legend>
-        <p data-i18n="gf.tell_text">Leave your name and email and the family will write to thank you. If you give every month, it helps them plan the trainings.</p>
+        <p data-i18n="gf.tell_text">So the family can thank you. Everything here is optional.</p>
         <div class="gf__fields">
           <input name="name" type="text" maxlength="80" autocomplete="name" data-i18n-ph="gf.name" placeholder="Your name">
-          <input name="email" type="email" maxlength="120" autocomplete="email" data-i18n-ph="gf.email" placeholder="Your email">
+          <input name="email" type="text" maxlength="120" autocomplete="email" autocapitalize="none" data-i18n-ph="gf.contact" placeholder="Your email or WhatsApp">
           <input name="note" type="text" maxlength="300" data-i18n-ph="gf.note" placeholder="A word for the family (optional)">
           <label class="gf__file"><span data-i18n="gf.receipt">Receipt (optional): a photo or PDF</span><input name="receipt_file" type="file" accept="image/*,application/pdf"></label>
           <input class="gf__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -182,37 +182,33 @@ description: "Cómo apoyar a la familia Churata y al ministerio EPYL en Cusco, P
       <p class="body-text" data-i18n="support.intro">This ministry is sustained by God's people — near and far. Here are a few ways to be part of it, especially from outside Peru.</p>
     </div>
 
-    <form class="form" id="contactForm" action="#" onsubmit="return false;">
-      <div class="form__row">
-        <div>
-          <label for="f_name" data-i18n="support.form_name">Name</label>
-          <input id="f_name" name="name" type="text" required>
-        </div>
-        <div>
-          <label for="f_email" data-i18n="support.form_email">Email</label>
-          <input id="f_email" name="email" type="email" required>
-        </div>
-      </div>
-      <div class="form__row">
-        <div>
-          <label for="f_country" data-i18n="support.form_country">Country</label>
-          <input id="f_country" name="country" type="text">
-        </div>
-        <div>
-          <label for="f_reason" data-i18n="support.form_reason">Reason</label>
-          <select id="f_reason" name="reason">
-            <option data-i18n="support.form_reason_1">Encouragement / Prayer</option>
-            <option data-i18n="support.form_reason_2">Mission trip</option>
-            <option data-i18n="support.form_reason_3">Question about giving</option>
-            <option data-i18n="support.form_reason_4">Other</option>
-          </select>
-        </div>
+    <form class="form" id="contactForm" action="#">
+      <div>
+        <label for="f_para" data-i18n="support.form_reason">Reason</label>
+        <select id="f_para" name="para">
+          <option value="oracion" data-i18n="support.form_reason_1">Encouragement / Prayer</option>
+          <option value="pregunta" data-i18n="support.form_reason_2">A question</option>
+        </select>
       </div>
       <div>
         <label for="f_msg" data-i18n="support.form_message">Message</label>
-        <textarea id="f_msg" name="message" required></textarea>
+        <textarea id="f_msg" name="mensaje" maxlength="1000" required></textarea>
       </div>
-      <button type="submit" class="btn on-dark" id="sendMsgBtn" style="width:fit-content;" data-i18n="support.form_submit">Send Message</button>
+      <div class="form__row">
+        <div>
+          <label for="f_name" data-i18n="support.form_name">Name</label>
+          <input id="f_name" name="nombre" type="text" maxlength="80" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="f_contact" data-i18n="support.form_contact">WhatsApp or email</label>
+          <input id="f_contact" name="contacto" type="text" maxlength="120" autocapitalize="none" pattern="\s*[^@\s]+@[^@\s]+\.[A-Za-z]{2,}\s*|(\D*\d){7,}\D*" required>
+        </div>
+      </div>
+      <input class="gf__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form__captcha"></div>
+      <button type="submit" class="btn on-dark" style="width:fit-content;" data-i18n="support.form_submit">Send Message</button>
+      <p class="form__done" role="status" hidden data-i18n="support.form_done">Thank you. We have your message and will answer you soon.</p>
+      <p class="form__err" role="alert" hidden><span data-i18n="gf.error">We could not send it. Please try again, or write to us:</span> <a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></p>
     </form>
   </div>
 </section>
