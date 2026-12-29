@@ -4,7 +4,7 @@
      cost / cost_es   costo; sin él se muestra "Cubierto" (gratis)
      seats            cupos (número); sin él no se muestran
      bring / bring_es qué llevar
-     jovenes: false   para que no se pueda inscribir desde esta página */
+     jovenes          la inscripción es para los módulos; true la abre en otra actividad, false la cierra en un módulo */
 (() => {
   // El mismo Apps Script del sitio (herramientas/apoyo/Code.gs en el repo privado) recibe registros e inscripciones.
   // Si se deja vacío, la página guarda todo solo en este navegador y no envía nada.
@@ -15,7 +15,7 @@
   const MF = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const KIND = { training: "Módulo", vbs: "EBV", trip: "Viaje", congress: "Congreso" };
   const KIND_TITLE = { training: "Capacitación EPYL", vbs: "Escuela Bíblica de Vacaciones", trip: "Visita a iglesias", congress: "Congreso" };
-  const FILTERS = [["all", "Todo"], ["training", "Módulos"], ["vbs", "EBV"], ["trip", "Viajes"], ["congress", "Congreso"]];
+  const FILTERS = [["training", "Módulos"], ["trip", "Viajes"], ["congress", "Congreso"], ["vbs", "EBV"]];
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const day = (s) => { const [a, b, c] = String(s).slice(0, 10).split("-").map(Number); return new Date(a, b - 1, c); };
@@ -34,7 +34,7 @@
       id: slug(`${String(a.start).slice(0, 10)}-${title}`), kind: a.kind || "training", title, s, e,
       place: a.place_es || a.place || "", teacher: a.teacher || "",
       cost: a.cost_es || a.cost || "Cubierto", covered: !(a.cost_es || a.cost), seats: a.seats, bring: a.bring_es || a.bring || "",
-      open: a.jovenes !== false, past: e < today,
+      open: a.jovenes ?? (a.kind || "training") === "training", past: e < today,
     };
   }).sort((x, y) => x.s - y.s);
 
@@ -56,8 +56,8 @@
   const enrolled = new Set(store.get("epylj_enrolled", []));
   const save = () => { store.set("epylj_profile", profile); store.set("epylj_enrolled", [...enrolled]); };
 
-  const S = { f: "all", only: false, w: 0, mode: null, cur: null, err: "", sending: false };
-  const fits = (e) => S.f === "all" || e.kind === S.f;
+  const S = { f: "training", only: true, w: 0, mode: null, cur: null, err: "", sending: false };
+  const fits = (e) => e.kind === S.f;
   const hasFit = (w) => w.ev.some(fits);
   const actionLabel = (e) => (e.kind === "training" || e.kind === "congress" ? "Quiero ir" : "Quiero servir");
   const startWeek = () => {
@@ -94,7 +94,7 @@
     const ins = enrolled.has(e.id);
     const tag = ins ? '<span class="tg in">Inscrito ✓</span>' : e.past ? '<span class="tg">Ya pasó</span>' : `<span class="tg">${KIND[e.kind]}</span>`;
     return `<button type="button" class="ev" data-id="${e.id}"><div class="dt"><b>${e.s.getDate()}</b><small>${MS[e.s.getMonth()]}</small></div>`
-      + `<div>${tag}<span class="tg free">${esc(e.cost)}</span><h3>${esc(e.title)}</h3><div class="meta">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</div></div></button>`;
+      + `<div>${tag}${e.open ? `<span class="tg free">${esc(e.cost)}</span>` : ""}<h3>${esc(e.title)}</h3><div class="meta">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</div></div></button>`;
   }
   function drawList() {
     const w = WEEKS[S.w], evs = w ? w.ev.filter(fits) : [];
@@ -137,10 +137,10 @@
       h += `<span class="tg${ins ? " in" : ""}">${ins ? "Inscrito ✓" : KIND[e.kind]}</span><h2 id="p-title">${esc(e.title)}</h2>`;
       if (S.mode === "detail") {
         h += `<dl><dt>Fechas</dt><dd>${esc(range(e))}</dd>${e.place ? `<dt>Lugar</dt><dd>${esc(e.place)}</dd>` : ""}${e.teacher ? `<dt>Maestro</dt><dd>${esc(e.teacher)}</dd>` : ""}`
-          + `<dt>Costo</dt><dd>${esc(e.cost)}${e.covered ? ". El programa no tiene costo para ti; los gastos de viaje y tu bolsa de viaje corren por tu cuenta." : ""}</dd>${e.seats ? `<dt>Cupos</dt><dd>${esc(e.seats)}</dd>` : ""}${e.bring ? `<dt>Qué llevar</dt><dd>${esc(e.bring)}</dd>` : ""}</dl>`;
+          + `${e.open ? `<dt>Costo</dt><dd>${esc(e.cost)}${e.covered ? ". El programa no tiene costo para ti; los gastos de viaje y tu bolsa de viaje corren por tu cuenta." : ""}</dd>` : ""}${e.seats ? `<dt>Cupos</dt><dd>${esc(e.seats)}</dd>` : ""}${e.bring ? `<dt>Qué llevar</dt><dd>${esc(e.bring)}</dd>` : ""}</dl>`;
         if (ins) h += `<div class="done"><b>Ya estás inscrito</b>Te esperamos del ${esc(range(e))}.</div><div class="acts"><button type="button" class="b g" data-cancel="${e.id}">Cancelar inscripción</button></div>`;
         else if (e.past) h += `<p class="sub">Esta actividad ya pasó.</p><div class="acts"><a class="b g" href="/updates/">Ver noticias en el blog</a></div>`;
-        else if (!e.open) h += `<p class="sub">Esta actividad no recibe inscripciones desde esta página.</p>`;
+        else if (!e.open) h += `<p class="sub">Actividad del equipo pastoral.</p><div class="acts"><a class="b g" href="/give/#contactForm">Escríbenos</a><button type="button" class="b g" data-close>Volver a la agenda</button></div>`;
         else h += `<div class="acts"><button type="button" class="b p" data-go>${actionLabel(e)}</button><button type="button" class="b g" data-close>Volver a la agenda</button></div>`;
       } else if (S.mode === "form") {
         h += `<p class="sub">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</p><p class="note">Le pediremos a tu pastor una carta de recomendación. Nosotros nos encargamos.</p>` + (profile
@@ -271,7 +271,7 @@
 
   drawAll(true);
   // un enlace como /jovenes/#2027-02-22-apocalipsis abre ese módulo
-  const fromHash = () => { const id = location.hash.slice(1); const e = EV.find((x) => x.id === id); if (e) { S.w = WEEKS.findIndex((w) => w.ev.includes(e)); drawWeeks(true); drawList(); openPanel("detail", id); } };
+  const fromHash = () => { const id = location.hash.slice(1); const e = EV.find((x) => x.id === id); if (e) { S.f = e.kind; S.w = WEEKS.findIndex((w) => w.ev.includes(e)); drawFilters(); drawWeeks(true); drawList(); openPanel("detail", id); } };
   fromHash();
   addEventListener("hashchange", fromHash);
 })();
