@@ -17,7 +17,7 @@ En la Iglesia Bautista VED y el ministerio EPYL respetamos tu privacidad y cuida
 ## Qué datos recogemos
 Solo los que tú nos das en los formularios del sitio: tu nombre, tu correo, tu mensaje y, si lo adjuntas, el comprobante de una ofrenda.
 
-En [EPYL for Youngs](/jovenes/), al registrarte o inscribirte a un módulo, también tu celular, tu iglesia y ciudad y, si la escribes, tu edad. Tu celular guarda esos datos para que no tengas que escribirlos otra vez.
+En [EPYL for Youngs](/jovenes/), al registrarte o inscribirte a un módulo, también tu celular, tu iglesia y ciudad y, si los escribes, tu edad y el contacto de tu pastor, para pedirle una carta de recomendación. Tu celular guarda esos datos para que no tengas que escribirlos otra vez.
 
 ## Para qué los usamos
 Para responderte, agradecerte y, si te suscribiste, enviarte novedades del ministerio. No los vendemos ni los cedemos con fines comerciales. Este sitio no procesa pagos.
@@ -42,7 +42,7 @@ At VED Baptist Church and the EPYL ministry we respect your privacy and take car
 ## What we collect
 Only what you give us through the forms on this site: your name, your email, your message and, if you attach it, the receipt of a gift.
 
-In [EPYL for Youngs](/jovenes/), when you register or sign up for a module, also your phone number, your church and city and, if you give it, your age. Your phone keeps these details so you do not have to type them again.
+In [EPYL for Youngs](/jovenes/), when you register or sign up for a module, also your phone number, your church and city and, if you give them, your age and your pastor's contact, so we can ask for a letter of recommendation. Your phone keeps these details so you do not have to type them again.
 
 ## How we use it
 To answer you, to thank you and, if you subscribed, to send you ministry updates. We do not sell it or pass it on for commercial purposes. This site does not process payments.
@@ -67,7 +67,7 @@ In der Baptistengemeinde VED und im Dienst EPYL achten wir Ihre Privatsphäre un
 ## Welche Daten wir erheben
 Nur die, die Sie uns über die Formulare dieser Website geben: Ihren Namen, Ihre E-Mail, Ihre Nachricht und, falls Sie ihn anhängen, den Beleg einer Gabe.
 
-Bei [EPYL for Youngs](/jovenes/) bei der Anmeldung zu einem Modul zusätzlich Ihre Telefonnummer, Ihre Gemeinde und Stadt und, falls angegeben, Ihr Alter. Ihr Handy speichert diese Angaben, damit Sie sie nicht erneut eingeben müssen.
+Bei [EPYL for Youngs](/jovenes/) bei der Anmeldung zu einem Modul zusätzlich Ihre Telefonnummer, Ihre Gemeinde und Stadt und, falls angegeben, Ihr Alter und den Kontakt Ihres Pastors, um ihn um ein Empfehlungsschreiben zu bitten. Ihr Handy speichert diese Angaben, damit Sie sie nicht erneut eingeben müssen.
 
 ## Wofür wir sie nutzen
 Um Ihnen zu antworten, Ihnen zu danken und Ihnen, wenn Sie sich angemeldet haben, Neuigkeiten zu senden. Wir verkaufen sie nicht und geben sie nicht zu kommerziellen Zwecken weiter. Diese Website wickelt keine Zahlungen ab.
@@ -92,7 +92,7 @@ Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten verlange
 ## Ce que nous recueillons
 Uniquement ce que vous nous donnez dans les formulaires du site : votre nom, votre e-mail, votre message et, si vous le joignez, le reçu d’un don.
 
-Sur [EPYL for Youngs](/jovenes/), lors de l’inscription à un module, aussi votre téléphone, votre église et votre ville et, si vous l’indiquez, votre âge. Votre téléphone garde ces données pour que vous n’ayez pas à les saisir de nouveau.
+Sur [EPYL for Youngs](/jovenes/), lors de l’inscription à un module, aussi votre téléphone, votre église et votre ville et, si vous les indiquez, votre âge et le contact de votre pasteur, pour lui demander une lettre de recommandation. Votre téléphone garde ces données pour que vous n’ayez pas à les saisir de nouveau.
 
 ## À quoi cela sert
 À vous répondre, à vous remercier et, si vous êtes inscrit, à vous envoyer des nouvelles du ministère. Nous ne les vendons pas et ne les cédons pas à des fins commerciales. Ce site ne traite aucun paiement.

@@ -111,7 +111,7 @@
     <div><label for="${p}-c">Celular (WhatsApp)</label><input id="${p}-c" name="celular" inputmode="tel" autocomplete="tel"></div></div>
     <div class="two"><div><label for="${p}-e">Correo</label><input id="${p}-e" name="correo" type="email" autocomplete="email"></div>
     <div><label for="${p}-i">Iglesia y ciudad</label><input id="${p}-i" name="iglesia"></div></div>
-    ${withAge ? `<div class="two"><div><label for="${p}-a">Edad</label><input id="${p}-a" name="edad" inputmode="numeric"></div><div></div></div>` : ""}
+    ${withAge ? `<div class="two"><div><label for="${p}-a">Edad</label><input id="${p}-a" name="edad" inputmode="numeric"></div><div><label for="${p}-pa">Tu pastor</label><input id="${p}-pa" name="pastor" placeholder="Nombre y celular o correo"></div></div>` : ""}
     <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">`;
   function drawReg() {
     $("reg").innerHTML = `<div><h2>Quedemos en contacto</h2><p>Si te registras, te avisaremos cuando se abra un nuevo módulo. Tus datos quedan guardados en este celular, así que después inscribirte toma un momento.</p></div><div>`
@@ -139,7 +139,7 @@
         else if (!e.open) h += `<p class="sub">Esta actividad no recibe inscripciones desde esta página.</p>`;
         else h += `<div class="acts"><button type="button" class="b p" data-go>${actionLabel(e)}</button><button type="button" class="b g" data-close>Volver a la agenda</button></div>`;
       } else if (S.mode === "form") {
-        h += `<p class="sub">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</p>` + (profile
+        h += `<p class="sub">${esc(range(e))}${e.place ? " · " + esc(e.place) : ""}</p><p class="note">Le pediremos a tu pastor una carta de recomendación. Nosotros nos encargamos.</p>` + (profile
           ? `<div class="done" style="margin-bottom:12px">Te inscribes como <strong>${esc(profile.nombre)}</strong>.</div><p class="err" role="alert">${esc(S.err)}</p><div class="acts"><button type="button" class="b p" data-confirm${S.sending ? " disabled" : ""}>${S.sending ? "Enviando…" : "Confirmar inscripción"}</button><button type="button" class="b g" data-notme>No soy yo</button></div>`
           : `<form class="fm" data-form="ins" novalidate>${fields("p", true)}<p class="err" role="alert">${esc(S.err)}</p><button class="b p" type="submit"${S.sending ? " disabled" : ""}>${S.sending ? "Enviando…" : "Inscribirme"}</button></form>`);
       } else if (S.mode === "ok") {
@@ -198,7 +198,7 @@
   const valid = (d) => d.nombre && (d.celular || d.correo);
   function enroll(e) {
     S.sending = true; S.err = ""; drawPanel();
-    send({ type: "joven_inscripcion", ...profile, evento: e.id, evento_titulo: e.title, inicio: ymd(e.s), lang: "es" })
+    send({ type: "joven_inscripcion", ...profile, evento: e.id, evento_titulo: e.title, inicio: ymd(e.s), fechas: range(e), lang: "es" })
       .then(() => { enrolled.add(e.id); save(); S.mode = "ok"; })
       .catch(() => { S.err = "No pudimos enviar tu inscripción. Revisa tu conexión e inténtalo otra vez."; })
       .finally(() => { S.sending = false; drawAll(false); });

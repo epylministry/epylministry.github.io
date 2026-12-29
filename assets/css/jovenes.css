@@ -79,6 +79,16 @@ h1, h2, h3, h4 { font-family: var(--font-h); font-weight: 800; letter-spacing: -
 .lc b { display: block; font: 800 19px/1.2 var(--font-h); letter-spacing: -.02em; margin-bottom: 6px; }
 .lc span { color: var(--soft); font-size: 15px; }
 
+/* ¿Es para mí? */
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--card); border-radius: var(--r-s); box-shadow: var(--shadow); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 18px; min-height: 52px; font: 700 17px/1.3 var(--font-h); letter-spacing: -.01em; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--bg); display: grid; place-items: center; font: 600 20px/1 var(--font-b); transition: transform .2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--acc); }
+.faq details p { margin: 0; padding: 0 18px 16px; color: var(--soft); font-size: 16px; line-height: 1.55; max-width: 60ch; }
+.panel .note { font-size: 14px; color: var(--soft); background: var(--card); border-radius: var(--r-s); padding: 10px 12px; margin: 0 0 14px; }
+
 /* agenda */
 .agh { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .toggle { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; }
