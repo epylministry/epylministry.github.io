@@ -38,8 +38,16 @@
   const token = (form) => form.querySelector("[name='cf-turnstile-response']")?.value || "";
   const resetCaptcha = (form) => { if (form.dataset.ts) turnstile.reset(form.dataset.ts); };
   // a plain form post (no custom headers) so Apps Script answers without a CORS preflight
-  const send = (fields) => fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(fields) })
-    .then((r) => r.json()).then((r) => { if (!r.ok) throw r; return r; });
+  // Cloudflare may need a few seconds to give its code: wait for it, up to 10 s, before sending
+  const coded = async (form) => { for (let i = 0; i < 40 && !token(form); i++) await new Promise((ok) => setTimeout(ok, 250)); return token(form); };
+  // and a time limit, so a dead connection ends in the error message and not in an endless "Sending…"
+  const send = async (form, fields) => {
+    fields["cf-turnstile-response"] = await coded(form);
+    const stop = new AbortController(), clock = setTimeout(() => stop.abort(), fields.receipt ? 90000 : 25000); // a receipt takes longer on a slow phone
+    const r = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(fields), signal: stop.signal }).then((x) => x.json()).finally(() => clearTimeout(clock));
+    if (!r.ok) throw r;
+    return r;
+  };
   // receipts: photos shrink to 1600 px JPEG in the browser; PDFs up to 4 MB go as they are
   const asDataURL = (blob) => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
   async function receipt(file) {
@@ -71,6 +79,7 @@
     gf.addEventListener("change", (e) => {
       recap();
       if (e.target.type !== "radio") return;
+      if (e.target.name === "from") gf.querySelectorAll('[name="amount"]').forEach((i) => { i.checked = false; }); // S/ 50 is not $50
       if (e.target.name === "freq" || e.target.name === "who") captcha(gf, "#gfCaptcha"); // only people about to send load Cloudflare
       requestAnimationFrame(() => {
         const next = [...gf.children].find((el) => el.offsetParent && el.compareDocumentPosition(e.target.closest("fieldset")) & Node.DOCUMENT_POSITION_PRECEDING);
@@ -128,7 +137,7 @@
         showSending(true);
         sending.scrollIntoView({ behavior: "smooth", block: "center" });
         // the plane gets to land in Cusco even when Google answers fast
-        const [r] = await Promise.all([send(fields), new Promise((ok) => setTimeout(ok, 3800))]);
+        const [r] = await Promise.all([send(gf, fields), new Promise((ok) => setTimeout(ok, 3800))]);
         showSending(false);
         thank(data, !!r.mailed);
       } catch (x) {
@@ -286,7 +295,7 @@
       const say = (key) => { note.removeAttribute("data-i18n"); note.textContent = (I18N[lang] || I18N.en)[key]; };
       const btn = subForm.querySelector("button[type=submit]");
       btn.disabled = true;
-      send({ type: "subscribe", email: subForm.EMAIL.value, website: subForm.website.value, lang, "cf-turnstile-response": token(subForm) })
+      send(subForm, { type: "subscribe", email: subForm.EMAIL.value, website: subForm.website.value, lang })
         .then(() => { say("subscribe.done"); subForm.reset(); window.umami?.track("subscribe"); })
         .catch(() => { say("subscribe.error"); btn.disabled = false; resetCaptcha(subForm); });
     });

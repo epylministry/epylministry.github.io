@@ -177,8 +177,9 @@
   // envío: cuando SCRIPT_URL esté puesto, va al Apps Script como un formulario simple (sin preflight)
   // captcha invisible: solo se muestra si Cloudflare duda; da un token nuevo para cada envío
   let tsId = null, tsWait = null;
-  function tsToken() {
-    if (!TURNSTILE_KEY || !window.turnstile) return Promise.resolve("");
+  async function tsToken() {
+    for (let i = 0; TURNSTILE_KEY && !window.turnstile && i < 40; i++) await new Promise((ok) => setTimeout(ok, 250)); // con mala señal tarda en cargar
+    if (!TURNSTILE_KEY || !window.turnstile) return "";
     return new Promise((res) => {
       tsWait = res;
       const done = (t) => { const w = tsWait; tsWait = null; if (w) w(t || ""); };
@@ -192,8 +193,11 @@
   function send(fields) {
     if (!SCRIPT_URL) return Promise.resolve({ ok: true, local: true });
     return tsToken()
-      .then((t) => fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams({ ...fields, "cf-turnstile-response": t }) }))
-      .then((r) => r.json()).then((r) => { if (!r.ok) throw r; return r; });
+      .then((t) => {
+        const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 25000);
+        return fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams({ ...fields, "cf-turnstile-response": t }), signal: stop.signal }).then((r) => r.json()).finally(() => clearTimeout(clock));
+      })
+      .then((r) => { if (!r.ok) throw r; return r; });
   }
   const valid = (d) => d.nombre && (d.celular || d.correo);
   function enroll(e) {
@@ -214,9 +218,14 @@
     else if (t.hasAttribute("data-go")) openPanel("form");
     else if (t.hasAttribute("data-confirm")) { const e = EV.find((x) => x.id === S.cur); if (e && profile && !S.sending) enroll(e); }
     else if (t.dataset.cancel) {
-      const e = EV.find((x) => x.id === t.dataset.cancel);
-      if (e && profile) send({ type: "joven_cancelacion", ...profile, evento: e.id, lang: "es" }).catch(() => {});
-      enrolled.delete(t.dataset.cancel); save(); drawAll(false);
+      // solo se borra de este celular cuando el equipo ya recibió el aviso
+      const e = EV.find((x) => x.id === t.dataset.cancel), gone = () => { enrolled.delete(t.dataset.cancel); save(); drawAll(false); };
+      if (!e || !profile) return gone();
+      if (S.sending) return;
+      S.sending = true; t.disabled = true; t.textContent = "Cancelando…";
+      send({ type: "joven_cancelacion", ...profile, evento: e.id, evento_titulo: e.title, lang: "es" })
+        .then(() => { S.sending = false; gone(); })
+        .catch(() => { S.sending = false; t.disabled = false; t.textContent = "No se pudo. Tocar otra vez"; });
     }
     else if (t.hasAttribute("data-close") || t.id === "scrim") closePanel();
     else if (t.hasAttribute("data-notme")) { profile = null; save(); drawAll(false); }

@@ -324,6 +324,7 @@
 .gf__pay p { margin: 0 0 16px; color: var(--ink-soft); line-height: 1.6; }
 .gf__pay--pe { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start; }
 .gf__qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 12px solid #fff; border-radius: 12px; box-sizing: border-box; outline: 1px solid var(--line); }
+.gf__qr .btn { margin-top: 12px; width: 100%; justify-content: center; text-align: center; }
 .gf__qr p { margin-top: 10px; font-size: 13px; color: var(--stone); }
 .gf__acct { margin: 0; display: grid; gap: 10px; }
 .gf__acct div { border-top: 1px solid var(--line); padding-top: 8px; }
