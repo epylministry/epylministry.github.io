@@ -5,6 +5,9 @@
 // and to restore EN when they switch back.
 // ============================================================
 
+// Years since May 2005, when they came to Cusco.
+const ANIOS = new Date(Date.now() - 120 * 864e5).getFullYear() - 2005;
+
 const I18N = {
   en: {
     "post.related": "More like this",
@@ -139,7 +142,7 @@ const I18N = {
     "nav.support": "Give",
 
     "hero.title": "Find out what <em>God</em> is doing in Peru.",
-    "hero.sub": "For over twenty-five years, Cristobal Churata has given his life and time to the Quechua-speaking towns around Cusco — now planting a church, and raising up the next generation of pastors and leaders.",
+    "hero.sub": "We came to Cusco in 2005 with a great desire to start a church, but with many limitations and no experience. God has been faithful. Today we keep equipping the brothers and pastors of the countryside. We love them, and we want to give our lives and our time for them.",
     "hero.cta_story": "Meet the Family",
     "hero.cta_support": "Support the Work",
 
@@ -231,7 +234,7 @@ const I18N = {
     "epyl.recent": "From the field",
     "epyl.recent_title": "Recent trainings",
     "give.eyebrow": "Give · Pray · Connect",
-    "home.title": "One family, one church, many pastors.",
+    "home.title": ANIOS + " years serving the Master.",
     "home.latest": "Latest from the field",
   },
 
@@ -368,7 +371,7 @@ const I18N = {
     "nav.support": "Geben",
 
     "hero.title": "Erfahre, was <em>Gott</em> in Peru tut.",
-    "hero.sub": "Seit über fünfundzwanzig Jahren hat Cristobal Churata sein Leben und seine Zeit den Quechua-sprachigen Ortschaften rund um Cusco gewidmet – heute gründet er eine Gemeinde und bildet die nächste Generation von Pastoren und Leitern aus.",
+    "hero.sub": "2005 kamen wir nach Cusco, mit dem großen Wunsch, eine Gemeinde zu gründen, aber mit vielen Einschränkungen und ohne Erfahrung. Gott ist treu gewesen. Bis heute rüsten wir die Geschwister und Pastoren auf dem Land zu. Wir lieben sie und möchten ihnen unser Leben und unsere Zeit geben.",
     "hero.cta_story": "Die Familie kennenlernen",
     "hero.cta_support": "Das Werk unterstützen",
 
@@ -460,7 +463,7 @@ const I18N = {
     "epyl.recent": "Vom Feld",
     "epyl.recent_title": "Aktuelle Schulungen",
     "give.eyebrow": "Geben · Beten · Kontakt",
-    "home.title": "Eine Familie, eine Gemeinde, viele Pastoren.",
+    "home.title": ANIOS + " Jahre im Dienst des Meisters.",
     "home.latest": "Aktuelles vom Feld",
   },
 
@@ -597,7 +600,7 @@ const I18N = {
     "nav.support": "Donner",
 
     "hero.title": "Découvrez ce que <em>Dieu</em> fait au Pérou.",
-    "hero.sub": "Depuis plus de vingt-cinq ans, Cristobal Churata a donné sa vie et son temps aux villages quechuas des environs de Cusco — aujourd'hui, il plante une église et forme la nouvelle génération de pasteurs et de responsables.",
+    "hero.sub": "Nous sommes arrivés à Cusco en 2005 avec le grand désir de commencer une église, mais avec beaucoup de limitations et sans expérience. Dieu a été fidèle. Aujourd’hui, nous continuons à équiper les frères et les pasteurs des campagnes. Nous les aimons et nous voulons leur donner notre vie et notre temps.",
     "hero.cta_story": "Découvrir la famille",
     "hero.cta_support": "Soutenir l'œuvre",
 
@@ -689,7 +692,7 @@ const I18N = {
     "epyl.recent": "Du terrain",
     "epyl.recent_title": "Formations récentes",
     "give.eyebrow": "Donner · Prier · Contact",
-    "home.title": "Une famille, une église, beaucoup de pasteurs.",
+    "home.title": ANIOS + " ans au service du Maître.",
     "home.latest": "Dernières nouvelles du terrain",
   },
   es: {
@@ -825,7 +828,7 @@ const I18N = {
     "nav.blog": "Novedades",
     "nav.support": "Apoyar",
     "hero.title": "Descubre lo que <em>Dios</em> está haciendo en el Perú.",
-    "hero.sub": "Por más de veinticinco años, Cristobal Churata ha entregado su vida y su tiempo a los pueblos quechuahablantes alrededor de Cusco: hoy planta una iglesia y prepara a la próxima generación de pastores y líderes.",
+    "hero.sub": "Llegamos a Cusco en 2005 con grandes deseos de comenzar una iglesia, pero con muchas limitaciones y sin experiencia. Dios ha sido fiel. Hoy seguimos equipando a los hermanos y pastores del campo. Los amamos y queremos dar nuestra vida y nuestro tiempo por ellos.",
     "hero.cta_story": "Conoce a la familia",
     "hero.cta_support": "Apoya la obra",
     "story.title": "De la rebeldía a un llamado.",
@@ -902,7 +905,7 @@ const I18N = {
     "epyl.recent": "Desde el campo",
     "epyl.recent_title": "Capacitaciones recientes",
     "give.eyebrow": "Ofrendar · Orar · Contactar",
-    "home.title": "Una familia, una iglesia, muchos pastores.",
+    "home.title": ANIOS + " años sirviendo al Maestro.",
     "home.latest": "Lo último del campo",
     "tab.story": "Historia",
     "kind.Training": "Capacitación",

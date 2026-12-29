@@ -26,6 +26,7 @@ main :is(input, button) { color: inherit; }
 .dos { display: grid; gap: 28px; }
 .dos .h-section { margin: 0; }
 .dos p { max-width: 60ch; margin: 22px 0 16px; font-size: 18px; line-height: 1.65; }
+.dos .firma { margin: 0 0 22px; font-weight: 700; }
 .dos img { width: 100%; height: auto; aspect-ratio: 4/3; border-radius: var(--R); }
 @media (min-width: 900px) { .dos { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } }
 
