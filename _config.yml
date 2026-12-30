@@ -22,5 +22,5 @@ exclude: [tools, README.md, go/README.md]
 instagram: "epyl_getsemani"
 
 # Sister site: Iglesia Bautista VED in Cusco
-ved_url: https://ved-ministry.github.io
+ved_url: https://iglesia-ved.github.io
 contacto: iglesiabautistaved@gmail.com
